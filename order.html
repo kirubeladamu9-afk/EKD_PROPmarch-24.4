@@ -1951,7 +1951,7 @@
                 constructor() {
                     this.currentStep = 1;
                     this.totalSteps = 5;
-                    this.formData = this.loadDraft() || {};
+                    this.formData = { ...(this.loadDraft() || {}), ...this.getUrlPrefill() };
                     this.selectedItems = {};
                     this.init();
                 }
@@ -1960,6 +1960,39 @@
                     this.attachEventListeners();
                     this.updateProgressIndicator();
                     this.restoreDraftData();
+                }
+
+                getUrlPrefill() {
+                    const params = new URLSearchParams(window.location.search);
+                    const eventType = params.get('eventType');
+                    const serviceType = params.get('serviceType');
+                    const prefill = {};
+
+                    if (eventType) prefill.eventType = eventType;
+                    if (serviceType) prefill.serviceType = serviceType;
+
+                    return prefill;
+                }
+
+                applyPrefill(prefill = {}) {
+                    this.formData = { ...this.formData, ...prefill };
+
+                    if (prefill.eventType) {
+                        const eventTypeInput = document.querySelector(`input[name="eventType"][value="${prefill.eventType}"]`);
+                        if (eventTypeInput) {
+                            eventTypeInput.checked = true;
+                            this.updateEventTypeCards();
+                        }
+                    }
+
+                    if (prefill.serviceType) {
+                        const serviceTypeInput = document.querySelector(`input[name="serviceType"][value="${prefill.serviceType}"]`);
+                        if (serviceTypeInput) {
+                            serviceTypeInput.checked = true;
+                        }
+                    }
+
+                    this.saveDraft();
                 }
 
                 attachEventListeners() {

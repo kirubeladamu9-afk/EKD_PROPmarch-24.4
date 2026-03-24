@@ -3300,7 +3300,7 @@
                     this.openBtns.forEach(btn => {
                         btn.addEventListener('click', (e) => {
                             e.preventDefault();
-                            this.openModal();
+                            this.openModal(this.getPrefillFromTrigger(btn));
                         });
                     });
 
@@ -3322,14 +3322,30 @@
                     });
                 }
 
-                openModal() {
+                openModal(prefill = {}) {
                     this.modal.classList.add('active');
                     document.body.style.overflow = 'hidden';
                     if (this.formManager) {
+                        this.formManager.applyPrefill(prefill);
                         this.formManager.currentStep = 1;
                         this.formManager.showStep(1);
                         this.formManager.updateProgressIndicator();
                     }
+                }
+
+                getPrefillFromTrigger(trigger) {
+                    const galleryItem = trigger.closest('.gallery-item');
+                    if (!galleryItem) return {};
+
+                    const categoryMap = {
+                        wedding: 'wedding',
+                        corporate: 'corporate',
+                        birthday: 'birthday',
+                        fasting: 'other',
+                    };
+
+                    const eventType = categoryMap[galleryItem.dataset.category];
+                    return eventType ? { eventType } : {};
                 }
 
                 closeModal() {
@@ -3349,7 +3365,7 @@
                 constructor() {
                     this.currentStep = 1;
                     this.totalSteps = 5;
-                    this.formData = this.loadDraft() || {};
+                    this.formData = { ...(this.loadDraft() || {}), ...this.getUrlPrefill() };
                     this.selectedItems = {};
                     this.init();
                 }
@@ -3358,6 +3374,43 @@
                     this.attachEventListeners();
                     this.updateProgressIndicator();
                     this.restoreDraftData();
+                }
+
+                getUrlPrefill() {
+                    const params = new URLSearchParams(window.location.search);
+                    const eventType = params.get('eventType');
+                    const serviceType = params.get('serviceType');
+                    const prefill = {};
+
+                    if (eventType) prefill.eventType = eventType;
+                    if (serviceType) prefill.serviceType = serviceType;
+
+                    return prefill;
+                }
+
+                applyPrefill(prefill = {}) {
+                    this.formData = { ...this.formData, ...prefill };
+
+                    if (prefill.eventType) {
+                        const eventTypeInput = document.querySelector(`input[name="eventType"][value="${prefill.eventType}"]`);
+                        if (eventTypeInput) {
+                            eventTypeInput.checked = true;
+                            this.updateEventTypeCards();
+                            const eventTypeError = document.getElementById('eventTypeError');
+                            if (eventTypeError) {
+                                eventTypeError.style.display = 'none';
+                            }
+                        }
+                    }
+
+                    if (prefill.serviceType) {
+                        const serviceTypeInput = document.querySelector(`input[name="serviceType"][value="${prefill.serviceType}"]`);
+                        if (serviceTypeInput) {
+                            serviceTypeInput.checked = true;
+                        }
+                    }
+
+                    this.saveDraft();
                 }
 
                 attachEventListeners() {

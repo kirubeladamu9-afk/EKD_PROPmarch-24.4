@@ -54,10 +54,6 @@
                 margin-right: auto;
             }
 
-            .gallery-filter-container {
-                text-align: center;
-                margin-bottom: 2.5rem;
-            }
 
             .gallery-section {
                 margin-top: 3rem;
@@ -141,41 +137,6 @@
                 display: none;
             }
 
-            .gallery-section .nav {
-                height: 60px;
-                line-height: 60px;
-                background-color: var(--bg);
-                padding: 7px;
-                border-radius: 70px;
-                display: flex;
-                align-items: center;
-                margin: 0 auto;
-                width: fit-content;
-            }
-
-            .gallery-section .nav .nav-item .nav-link {
-                padding: 0;
-                height: 47px;
-                line-height: 47px;
-                padding: 0 32px;
-                font-size: 16px;
-                font-weight: 600;
-                color: var(--white);
-                border-radius: 66.667px;
-                cursor: pointer;
-                background-color: transparent;
-                transition: background-color 300ms ease;
-                text-decoration: none;
-            }
-
-            .gallery-section .nav .nav-item .nav-link.active {
-                background-color: var(--theme);
-                color: var(--white);
-            }
-
-            .gallery-section .nav .nav-item .nav-link:hover {
-                opacity: 0.8;
-            }
 
             /* Header Navigation Styles */
             #mobile-menu ul li a {
@@ -239,19 +200,6 @@
                     font-size: 0.75rem;
                 }
 
-                .gallery-section .nav {
-                    height: 50px;
-                    line-height: 50px;
-                    flex-wrap: wrap;
-                    gap: 0.5rem;
-                }
-
-                .gallery-section .nav .nav-item .nav-link {
-                    height: 40px;
-                    line-height: 40px;
-                    padding: 0 20px;
-                    font-size: 14px;
-                }
             }
 
             @media (max-width: 768px) {
@@ -310,29 +258,6 @@
                     font-size: 0.8rem;
                 }
 
-                .gallery-section .nav {
-                    height: auto;
-                    line-height: normal;
-                    padding: 1rem 0.5rem;
-                    flex-wrap: wrap;
-                    justify-content: center;
-                    gap: 0.5rem;
-                    width: 100%;
-                    max-width: none;
-                    background-color: transparent;
-                }
-
-                .gallery-section .nav .nav-item {
-                    margin: 0.25rem;
-                }
-
-                .gallery-section .nav .nav-item .nav-link {
-                    height: 40px;
-                    line-height: 40px;
-                    padding: 0 16px;
-                    font-size: 13px;
-                    white-space: nowrap;
-                }
             }
 
             @media (max-width: 480px) {
@@ -381,29 +306,7 @@
                     font-size: 0.75rem;
                 }
 
-                .gallery-filter-container {
-                    margin-bottom: 1.5rem;
-                }
 
-                .gallery-section .nav {
-                    padding: 1rem 0;
-                    gap: 0.5rem;
-                    height: auto;
-                    background-color: transparent;
-                    justify-content: center;
-                    flex-wrap: wrap;
-                }
-
-                .gallery-section .nav .nav-item {
-                    margin: 0.15rem;
-                }
-
-                .gallery-section .nav .nav-item .nav-link {
-                    height: 36px;
-                    line-height: 36px;
-                    padding: 0 14px;
-                    font-size: 11px;
-                }
 
                 .gt-theme-btn-main {
                     font-size: 0.75rem;
@@ -966,30 +869,11 @@
                             <p class="gallery-description">A visual collection of our most recent works - each piece crafted with intention, emotion, and style.</p>
                         </div>
 
-                        <!-- Gallery Filter Tabs -->
-                        <div class="gallery-filter-container">
-                            <ul class="nav wow fadeInUp" data-wow-delay=".3s">
-                                <li class="nav-item">
-                                    <a class="nav-link active gallery-filter-link" data-filter="all">All</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link gallery-filter-link" data-filter="wedding">Wedding</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link gallery-filter-link" data-filter="corporate">Corporate</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link gallery-filter-link" data-filter="birthday">Birthday</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link gallery-filter-link" data-filter="fasting">Fasting</a>
-                                </li>
-                            </ul>
-                        </div>
+
 
                         <div class="gallery-grid">
                             <!-- Gallery Item 1 -->
-                            <div class="gallery-item active" data-category="wedding">
+                            <div class="gallery-item active" data-category="wedding" data-order="1">
                                 <div class="gallery-item-wrapper">
                                     <img class="gallery-item-image"
                                         src="assets/img/gallery/wedding.jpg"
@@ -1007,7 +891,7 @@
                             </div>
 
                             <!-- Gallery Item 2 -->
-                            <div class="gallery-item active" data-category="corporate">
+                            <div class="gallery-item active" data-category="corporate" data-order="2">
                                 <div class="gallery-item-wrapper">
                                     <img class="gallery-item-image"
                                         src="assets/img/gallery/corporate.jpg"
@@ -1025,7 +909,7 @@
                             </div>
 
                             <!-- Gallery Item 3 -->
-                            <div class="gallery-item active" data-category="birthday">
+                            <div class="gallery-item active" data-category="birthday" data-order="3">
                                 <div class="gallery-item-wrapper">
                                     <img class="gallery-item-image"
                                         src="assets/img/gallery/birthday.jpg"
@@ -1047,7 +931,7 @@
 
                         <div class="gallery-grid">
                             <!-- Gallery Item 1 -->
-                            <div class="gallery-item active" data-category="wedding">
+                            <div class="gallery-item active" data-category="wedding" data-order="4">
                                 <div class="gallery-item-wrapper">
                                     <img class="gallery-item-image"
                                         src="assets/img/gallery/wedding (2).jpg"
@@ -1065,7 +949,7 @@
                             </div>
 
                             <!-- Gallery Item 2 -->
-                            <div class="gallery-item active" data-category="corporate">
+                            <div class="gallery-item active" data-category="corporate" data-order="5">
                                 <div class="gallery-item-wrapper">
                                     <img class="gallery-item-image"
                                         src="assets/img/gallery/corporate (2).jpg"
@@ -1083,7 +967,7 @@
                             </div>
 
                             <!-- Gallery Item 3 -->
-                            <div class="gallery-item active" data-category="birthday">
+                            <div class="gallery-item active" data-category="birthday" data-order="6">
                                 <div class="gallery-item-wrapper">
                                     <img class="gallery-item-image"
                                         src="assets/img/gallery/birthday (2).jpg"
@@ -1104,7 +988,7 @@
 
                         <div class="gallery-grid">
                             <!-- Gallery Item 1 -->
-                            <div class="gallery-item active" data-category="wedding">
+                            <div class="gallery-item active" data-category="wedding" data-order="7">
                                 <div class="gallery-item-wrapper">
                                     <img class="gallery-item-image"
                                         src="assets/img/gallery/wedding (3).jpg"
@@ -1122,7 +1006,7 @@
                             </div>
 
                             <!-- Gallery Item 2 -->
-                            <div class="gallery-item active" data-category="corporate">
+                            <div class="gallery-item active" data-category="corporate" data-order="8">
                                 <div class="gallery-item-wrapper">
                                     <img class="gallery-item-image"
                                         src="assets/img/gallery/corporate4.jpg"
@@ -1140,7 +1024,7 @@
                             </div>
 
                             <!-- Gallery Item 3 -->
-                            <div class="gallery-item active" data-category="fasting">
+                            <div class="gallery-item active" data-category="fasting" data-order="9">
                                 <div class="gallery-item-wrapper">
                                     <img class="gallery-item-image"
                                         src="assets/img/gallery/birthday (3).jpg"
@@ -1161,7 +1045,7 @@
 
                         <div class="gallery-grid">
                             <!-- Gallery Item 1 -->
-                            <div class="gallery-item active" data-category="fasting">
+                            <div class="gallery-item active" data-category="fasting" data-order="10">
                                 <div class="gallery-item-wrapper">
                                     <img class="gallery-item-image"
                                         src="assets/img/gallery/fasting.jpg"
@@ -1179,7 +1063,7 @@
                             </div>
 
                             <!-- Gallery Item 2 -->
-                            <div class="gallery-item active" data-category="fasting">
+                            <div class="gallery-item active" data-category="fasting" data-order="11">
                                 <div class="gallery-item-wrapper">
                                     <img class="gallery-item-image"
                                         src="assets/img/gallery/corporate (3).jpg"
@@ -1197,7 +1081,7 @@
                             </div>
 
                             <!-- Gallery Item 3 -->
-                            <div class="gallery-item active" data-category="birthday">
+                            <div class="gallery-item active" data-category="birthday" data-order="12">
                                 <div class="gallery-item-wrapper">
                                     <img class="gallery-item-image"
                                         src="assets/img/gallery/birthday (4).jpg"

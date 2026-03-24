@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!--<< Header Area >>-->
+    <head>
+        <!-- ========== Meta Tags ========== -->
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="author" content="EKD Catering Services">
+        <meta name="description" content="Professional catering services for weddings, corporate events, private parties, and cultural celebrations. Premium quality, exceptional service.">
+        <!-- ======== Page title ============ -->
+        <title>EKD Catering Services - Weddings, Corporate Events & Celebrations</title>
+        <!--<< Favcion >>-->
+        <link rel="shortcut icon" href="assets/img/favicon.png">
+        <!--<< Bootstrap min.css >>-->
+        <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+        <!--<< All Min Css >>-->
+        <link rel="stylesheet" href="assets/css/all.min.css">
+        <!--<< Animate.css >>-->
+        <link rel="stylesheet" href="assets/css/animate.css">
+        <!--<< Magnific Popup.css >>-->
+        <link rel="stylesheet" href="assets/css/magnific-popup.css">
+        <!--<< MeanMenu.css >>-->
+        <link rel="stylesheet" href="assets/css/meanmenu.css">
+        <!--<< Swiper Bundle.css >>-->
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <!--<< Nice Select.css >>-->
+        <link rel="stylesheet" href="assets/css/nice-select.css">
+        <!--<< Main.css >>-->
+        <link rel="stylesheet" href="assets/css/main.css">
+
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+            * {
+                font-family: 'Poppins', sans-serif;
+            }
+
+            /* Utility Classes */
+            .gallery-section-title {
+                font-size: 2.25rem;
+                font-weight: 600;
+                text-align: center;
+                margin: 0 auto 1rem;
+            }
+
+            .gallery-description {
+                font-size: 0.875rem;
+                color: #64748b;
+                text-align: center;
+                margin-top: 0.5rem;
+                max-width: 32rem;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .gallery-filter-container {
+                text-align: center;
+                margin-bottom: 2.5rem;
+            }
+
+            .gallery-section {
+                margin-top: 3rem;
+            }
+
+            .gallery-grid {
+                display: flex;
+                align-items: stretch;
+                justify-content: center;
+                gap: 1.5rem;
+                height: 400px;
+                width: 100%;
+                max-width: 64rem;
+                margin-top: 2.5rem;
+                margin-bottom: 2.5rem;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .gallery-item-wrapper {
+                position: relative;
+                width: 100%;
+                height: 400px;
+            }
+
+            .gallery-item-image {
+                height: 100%;
+                width: 100%;
+                object-fit: cover;
+                object-position: center;
+            }
+
+            .gallery-item-overlay {
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                padding: 2.5rem;
+                color: white;
+                background-color: rgba(0, 0, 0, 0.5);
+                opacity: 0;
+                transition: opacity 300ms ease-in-out;
+            }
+
+            .gallery-item-overlay h1 {
+                font-size: 1.875rem;
+                font-weight: 600;
+                margin-bottom: 0.5rem;
+                margin-top: 0;
+            }
+
+            .gallery-item-overlay p {
+                font-size: 0.875rem;
+                margin-bottom: 1rem;
+                margin-top: 0;
+            }
+
+            .gallery-item:hover .gallery-item-overlay {
+                opacity: 1;
+            }
+
+            .gallery-item {
+                display: none !important;
+            }
+
+            .gallery-item.active {
+                display: flex !important;
+                flex: 1;
+                transition: flex 500ms ease-in-out;
+            }
+
+            .gallery-item.active:hover {
+                flex: 2;
+            }
+
+            .gallery-grid.is-hidden {
+                display: none;
+            }
+
+            .gallery-section .nav {
+                height: 60px;
+                line-height: 60px;
+                background-color: var(--bg);
+                padding: 7px;
+                border-radius: 70px;
+                display: flex;
+                align-items: center;
+                margin: 0 auto;
+                width: fit-content;
+            }
+
+            .gallery-section .nav .nav-item .nav-link {
+                padding: 0;
+                height: 47px;
+                line-height: 47px;
+                padding: 0 32px;
+                font-size: 16px;
+                font-weight: 600;
+                color: var(--white);
+                border-radius: 66.667px;
+                cursor: pointer;
+                background-color: transparent;
+                transition: background-color 300ms ease;
+                text-decoration: none;
+            }
+
+            .gallery-section .nav .nav-item .nav-link.active {
+                background-color: var(--theme);
+                color: var(--white);
+            }
+
+            .gallery-section .nav .nav-item .nav-link:hover {
+                opacity: 0.8;
+            }
+
+            /* Header Navigation Styles */
+            #mobile-menu ul li a {
+                position: relative;
+                text-decoration: none;
+                color: inherit;
+                transition: color 0.3s ease, transform 0.3s ease;
+            }
+
+            #mobile-menu ul li a::after {
+                content: '';
+                position: absolute;
+                bottom: -2px;
+                left: 0;
+                width: 0;
+                height: 3px;
+                background-color: var(--theme);
+                transition: width 0.3s ease;
+            }
+
+            #mobile-menu ul li a:hover::after {
+                width: 100%;
+            }
+
+            #mobile-menu ul li a.active {
+                color: var(--theme);
+                font-weight: 600;
+            }
+
+            #mobile-menu ul li a.active::after {
+                width: 100%;
+                height: 3px;
+                box-shadow: 0 0 8px rgba(var(--theme-rgb, 255, 77, 77), 0.5);
+            }
+
+            /* Responsive Gallery Styles */
+            @media (max-width: 1024px) {
+                .gallery-section {
+                    margin-top: 2.5rem;
+                }
+
+                .gallery-grid {
+                    height: 300px;
+                    gap: 1rem;
+                    margin-bottom: 2rem;
+                }
+
+                .gallery-item-wrapper {
+                    height: 300px;
+                }
+
+                .gallery-item-overlay {
+                    padding: 2rem;
+                }
+
+                .gallery-item-overlay h1 {
+                    font-size: 1.5rem;
+                }
+
+                .gallery-item-overlay p {
+                    font-size: 0.75rem;
+                }
+
+                .gallery-section .nav {
+                    height: 50px;
+                    line-height: 50px;
+                    flex-wrap: wrap;
+                    gap: 0.5rem;
+                }
+
+                .gallery-section .nav .nav-item .nav-link {
+                    height: 40px;
+                    line-height: 40px;
+                    padding: 0 20px;
+                    font-size: 14px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .gallery-section {
+                    margin-top: 2rem;
+                    padding: 1.5rem;
+                }
+
+                .gallery-grid {
+                    height: auto;
+                    gap: 1rem;
+                    flex-direction: column;
+                    max-height: none;
+                    margin-bottom: 1.5rem;
+                    margin-left: 0;
+                    margin-right: 0;
+                    max-width: none;
+                    padding: 0;
+                }
+
+                .gallery-item-wrapper {
+                    height: 280px;
+                    width: 100%;
+                }
+
+                .gallery-item {
+                    flex: 1 !important;
+                }
+
+                .gallery-item.active:hover {
+                    flex: 1;
+                }
+
+                .gallery-item-overlay {
+                    padding: 1.5rem;
+                    justify-content: flex-end;
+                    opacity: 1;
+                    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+                }
+
+                .gallery-item-overlay h1 {
+                    font-size: 1.25rem;
+                    margin-bottom: 0.5rem;
+                }
+
+                .gallery-item-overlay p {
+                    font-size: 0.875rem;
+                    margin-bottom: 1rem;
+                }
+
+                .gallery-section-title {
+                    font-size: 1.75rem;
+                }
+
+                .gallery-description {
+                    font-size: 0.8rem;
+                }
+
+                .gallery-section .nav {
+                    height: auto;
+                    line-height: normal;
+                    padding: 1rem 0.5rem;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 0.5rem;
+                    width: 100%;
+                    max-width: none;
+                    background-color: transparent;
+                }
+
+                .gallery-section .nav .nav-item {
+                    margin: 0.25rem;
+                }
+
+                .gallery-section .nav .nav-item .nav-link {
+                    height: 40px;
+                    line-height: 40px;
+                    padding: 0 16px;
+                    font-size: 13px;
+                    white-space: nowrap;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .gallery-section {
+                    margin-top: 1.5rem;
+                    padding: 1rem;
+                }
+
+                .gallery-grid {
+                    height: auto;
+                    margin-top: 1.5rem;
+                    margin-bottom: 1.5rem;
+                    gap: 1rem;
+                    flex-direction: column;
+                    padding: 0;
+                }
+
+                .gallery-item-wrapper {
+                    height: 240px;
+                }
+
+                .gallery-item-overlay {
+                    padding: 1.25rem;
+                    justify-content: flex-end;
+                    opacity: 1;
+                    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+                }
+
+                .gallery-item-overlay h1 {
+                    font-size: 1.1rem;
+                    margin-bottom: 0.35rem;
+                }
+
+                .gallery-item-overlay p {
+                    font-size: 0.8rem;
+                    margin-bottom: 0.75rem;
+                    line-height: 1.3;
+                }
+
+                .gallery-section-title {
+                    font-size: 1.5rem;
+                    margin: 0 auto 0.75rem;
+                }
+
+                .gallery-description {
+                    font-size: 0.75rem;
+                }
+
+                .gallery-filter-container {
+                    margin-bottom: 1.5rem;
+                }
+
+                .gallery-section .nav {
+                    padding: 1rem 0;
+                    gap: 0.5rem;
+                    height: auto;
+                    background-color: transparent;
+                    justify-content: center;
+                    flex-wrap: wrap;
+                }
+
+                .gallery-section .nav .nav-item {
+                    margin: 0.15rem;
+                }
+
+                .gallery-section .nav .nav-item .nav-link {
+                    height: 36px;
+                    line-height: 36px;
+                    padding: 0 14px;
+                    font-size: 11px;
+                }
+
+                .gt-theme-btn-main {
+                    font-size: 0.75rem;
+                }
+            }
+
+            .cart-icon-large i {
+                font-size: 24px;
+            }
+
+            .gallery-header {
+                text-align: center;
+                margin-bottom: 3rem;
+            }
+
+            /* Mobile header visible on phones and tablets (up to 992px) */
+            .mobile-top-bar {
+                display: block !important;
+            }
+
+            .mobile-top-bar-spacer {
+                display: block !important;
+            }
+
+            /* Desktop header hidden by default */
+            .header-section-2 {
+                display: none !important;
+            }
+
+            /* Desktop header visible on desktop (993px+) */
+            @media (min-width: 993px) {
+                .header-section-2 {
+                    display: block !important;
+                    visibility: visible !important;
+                }
+
+                .mobile-top-bar {
+                    display: none !important;
+                }
+
+                .mobile-top-bar-spacer {
+                    display: none !important;
+                }
+
+                .hero-section-3 {
+                    padding-top: 120px;
+                }
+            }
+
+            /* Adjust hero padding for tablet/mobile */
+            @media (max-width: 992px) {
+                .hero-section-3 {
+                    padding-top: 80px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <!-- Preloader Start -->
+        <div id="preloader" class="preloader">
+            <div class="animation-preloader">
+                <div class="spinner">                
+                </div>
+                <div class="txt-loading">
+                    <span data-text-preloader="E" class="letters-loading">E</span>
+                    <span data-text-preloader="K" class="letters-loading">K</span>
+                    <span data-text-preloader="D" class="letters-loading">D</span>
+                    &nbsp;
+                    <span data-text-preloader="C" class="letters-loading">C</span>
+                    <span data-text-preloader="A" class="letters-loading">A</span>
+                    <span data-text-preloader="T" class="letters-loading">T</span>
+                    <span data-text-preloader="E" class="letters-loading">E</span>
+                    <span data-text-preloader="R" class="letters-loading">R</span>
+                    <span data-text-preloader="I" class="letters-loading">I</span>
+                    <span data-text-preloader="N" class="letters-loading">N</span>
+                    <span data-text-preloader="G" class="letters-loading">G</span>
+                </div>
+                <p class="text-center">Loading</p>
+            </div>
+            <div class="loader">
+                <div class="row">
+                    <div class="col-3 loader-section section-left">
+                        <div class="bg"></div>
+                    </div>
+                    <div class="col-3 loader-section section-left">
+                        <div class="bg"></div>
+                    </div>
+                    <div class="col-3 loader-section section-right">
+                        <div class="bg"></div>
+                    </div>
+                    <div class="col-3 loader-section section-right">
+                        <div class="bg"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back To Top Start -->
+        <button id="back-top" class="back-to-top">
+            <i class="fa-regular fa-arrow-up"></i>
+        </button>
+
+        <!-- GT MouseCursor Start -->
+        <div class="mouseCursor cursor-outer"></div>
+        <div class="mouseCursor cursor-inner"></div>
+
+        <!-- Offcanvas Area Start -->
+        <div class="fix-area">
+            <div class="offcanvas__info">
+                <div class="offcanvas__wrapper">
+                    <div class="offcanvas__content">
+                        <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
+                            <div class="offcanvas__logo">
+                                <a href="index.html">
+                                    <img src="assets/img/logo/white-logo.png" alt="logo-img">
+                                </a>
+                            </div>
+                            <div class="offcanvas__close">
+                                <button>
+                                <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text d-none d-xl-block">
+                            Experience premium catering services that transform your events with exquisite cuisine, elegant presentation, and exceptional hospitality for every celebration.
+                        </p>
+                        <div class="mobile-menu fix mb-3"></div>
+                        <div class="offcanvas__contact">
+                            <h4>Contact Info</h4>
+                            <ul>
+                                <li class="d-flex align-items-center">
+                                    <div class="offcanvas__contact-icon">
+                                        <i class="fal fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="offcanvas__contact-text">
+                                        <a target="_blank" href="#">Legahar, Addis Ababa, Ethiopia</a>
+                                    </div>
+                                </li>
+                                <li class="d-flex align-items-center">
+                                    <div class="offcanvas__contact-icon mr-15">
+                                        <i class="fal fa-envelope"></i>
+                                    </div>
+                                    <div class="offcanvas__contact-text">
+                                        <a href="mailto:info@example.com"><span class="mailto:info@example.com">info@example.com</span></a>
+                                    </div>
+                                </li>
+                                <li class="d-flex align-items-center">
+                                    <div class="offcanvas__contact-icon mr-15">
+                                        <i class="fal fa-clock"></i>
+                                    </div>
+                                    <div class="offcanvas__contact-text">
+                                        <a target="_blank" href="#">Mod-friday, 09am -05pm</a>
+                                    </div>
+                                </li>
+                                <li class="d-flex align-items-center">
+                                    <div class="offcanvas__contact-icon mr-15">
+                                        <i class="far fa-phone"></i>
+                                    </div>
+                                    <div class="offcanvas__contact-text">
+                                        <a href="tel:+251919747309">+251919747309</a>
+                                    </div>
+                                </li>
+                            </ul>
+                            <a class="gt-theme-btn-main mt-4" href="index.html#contact">
+                                <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                <span class="gt-theme-btn">Book Your Event</span>
+                                <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                            </a>
+                            <div class="social-icon d-flex align-items-center">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-youtube"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="offcanvas__overlay"></div>
+
+        <!-- Mobile Header Start -->
+        <header class="mobile-top-bar">
+            <div class="container">
+                <div class="mobile-top-bar__inner">
+                    <a href="index.html" class="mobile-top-bar__brand" aria-label="EKD Catering Services home">
+                        <img src="assets/img/logo/white-logo.png" alt="EKD Catering Services logo">
+                    </a>
+                    <div class="sidebar__toggle mobile-top-bar__menu-button" role="button" tabindex="0" aria-label="Open mobile menu">
+                        <div class="gt-theme-btn-main">
+                            <span class="gt-theme-btn-arrow-left"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+                            <span class="gt-theme-btn">Menu</span>
+                            <span class="gt-theme-btn-arrow-right"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="mobile-top-bar-spacer"></div>
+
+        <!-- Header Section Start -->
+        <header class="header-section-2">
+            <div id="header-sticky" class="header-2">
+                <div class="container">
+                    <div class="mega-menu-wrapper">
+                        <div class="header-main">
+                            <a href="index.html" class="logo">
+                                <img src="assets/img/logo/white-logo.png" alt="img">
+                            </a>
+                            <div class="header-left">
+                                <div class="mean__menu-wrapper">
+                                    <div class="main-menu">
+                                        <nav id="mobile-menu">
+                                            <ul>
+                                                <li>
+                                                    <a href="index.html#home">Home</a>
+                                                </li>
+                                                <li>
+                                                    <a href="index.html#about">About Us</a>
+                                                </li>
+                                                <li>
+                                                    <a href="index.html#services">Services</a>
+                                                </li>
+                                                <li>
+                                                    <a href="index.html#gallery">Gallery</a>
+                                                </li>
+                                                <li>
+                                                    <a href="index.html#contact">Contact Us</a>
+                                                </li>
+                                            </ul>
+                                        </nav>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="header-right d-flex justify-content-end align-items-center">
+                                <a href="#" class="main-header__cart cart-icon-large">
+                                    <i class="fa-regular fa-bag-shopping"></i>
+                                </a>
+                                
+                                <div class="header__hamburger my-auto">
+                                    <div class="sidebar__toggle">
+                                        <div class="gt-theme-btn-main">
+                                            <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-ellipsis-vertical"></i> </span>
+                                            <span class="gt-theme-btn">Menu</span>
+                                            <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-ellipsis-vertical"></i> </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+    
+        <!-- Search Start -->
+        <div class="search-popup" style="display: none;">
+            <div class="search-popup__overlay search-toggler"></div>
+            <div class="search-popup__content style-2">
+                <form role="search" method="get" class="search-popup__form" action="#">
+                    <input type="text" id="search" name="search" placeholder="Search Here...">
+                    <button type="submit" aria-label="search submit" class="search-btn">
+                        <span><i class="fa-regular fa-magnifying-glass"></i></span>
+                    </button>
+                </form>
+            </div>
+        </div>
+       
+        <div id="smooth-wrapper">
+            <div id="smooth-content">
+
+                <!-- Hero Section Start -->
+<section id="home" class="hero-section-3 hero-3 bg-cover"
+  style="background-image: linear-gradient(99.58deg, rgb(0 0 0 / 0%) 0%, rgb(0 0 0 / 54%) 65.87%), url(assets/img/home-1/hero/hero-bg.png);">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-lg-6">
+                                <div class="hero-content">
+                                    <h1 class="text-anim">
+                                         <br/><br/>Let Us Handle the Food
+                                    </h1>
+                                    <p class="wow fadeInUp" data-wow-delay=".3s">
+                                        Provide Full-service catering for any events. Weddings, corporate lunches, cocktail parties, or holiday gatherings. Ethiopian and foreign menus. Cakes and cookies too.
+                                    </p>
+                                    <div class="hero-btn">
+                                        <a class="gt-theme-btn-main wow fadeInUp" data-wow-delay=".5s" href="index.html#contact">
+                                        <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                        <span class="gt-theme-btn">Call Us</span>
+                                        <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                    </a>
+                                        <h4 class="wow fadeInUp" data-wow-delay=".5s">
+                                           <i class="fa-solid fa-phone-xmark"></i>  <a href="tel:+86661233562">+8 (666) 123-3562</a>
+                                        </h4>
+                                    </div>
+                                </div>
+                                <div class="ratting-image wow fadeInUp" data-wow-delay=".7s">
+                                    <img src="assets/img/home-3/hero/ratting.png" alt="img">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="hero-image wow fadeInUp" data-wow-delay=".3s">
+                                    <img src="assets/img/catering.jpg" alt="img">
+                                    <div class="grap-shape float-bob-y">
+                                        <img src="assets/img/home-3/hero/grap.png" alt="img">
+                                    </div>
+                                   <div class="vec-shape float-bob-x">
+                                        <img src="assets/img/home-3/hero/vec-shape.png" alt="img">
+                                   </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- About Section Start -->
+                <section id="about" class="about-section-2 section-padding">
+                    <div class="about-ellipse">
+                        <img src="assets/img/home-1/about/ellipse-bg.png" alt="">
+                    </div>
+                    <div class="container">
+                        <div class="about-wrapper-2">
+                            <div class="row g-4 align-items-end">
+                                <div class="col-lg-5">
+                                   <div class="about-image-items">
+                                        <div class="thumb h-100 fix">
+                                            <img src="assets/img/home-1/about/about-image.jpg" alt="img" class="wow fadeInUp img-custom-anim-left">
+                                        </div>
+                                        <div class="content">
+                                            <h3>
+                                                More Than Just Catering.
+                                            </h3>
+                                            <p>
+                                                We are obsessed with freshness. Our Berbere is blended in-house, our vegetables are sourced daily from local markets, and our butter is always real.
+                                            </p>
+                                        </div>
+                                   </div> 
+                                </div>
+                                <div class="col-lg-7">
+                                    <div class="about-content">
+                                        <div class="section-title mb-0">
+                                            <h6 class="sub-title wow fadeInUp">
+                                            // ABOUT OUR CATERING SERVICE
+                                            </h6>
+                                            <h3 class="text-anim">
+                                              We provide food for events. 
+                                              You tell us the date, the guest count, and the style of food you want.
+                                               We handle the rest.
+                                            </h3>
+                                        </div>
+                                        <div class="about-list-item wow fadeInUp" data-wow-delay=".3s">
+                                            <ul>
+                                                <li>
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                   Weddings, Birthday parties, Anniversaries, Graduations, Baby showers, Bridal showers, Engagement parties
+                                                </li>
+                                                <li>
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                   Corporate meetings & lunches, Cocktail parties
+                                                </li>
+                                                <li>
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                  Holiday celebrations (Christmas, Genna, New Year's, Epiphany, etc.) and more!
+                                                </li>
+                                            </ul>
+                                            <a class="gt-theme-btn-main wow fadeInUp" data-wow-delay=".3s" href="index.html#about">
+                                                <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                                <span class="gt-theme-btn">Learn More About Us</span>
+                                                <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Global Section Start -->
+                <section id="services" class="global-service-section fix section-padding">
+                    <div class="container">
+                        <div class="section-title style-2 text-center">
+                            <h6 class="sub-title wow fadeInUp">
+                               // EXPLORE OUR SERVICES
+                            </h6>
+                            <h2 class="text-anim">
+                              What We Offer
+                            </h2>
+                        </div>
+
+                        <div class="row g-4">
+                            <!-- ====== Global Service Box 1 ====== -->
+                            <div class="col-xl-6 col-lg-6 col-md-6">
+                                <div class="global-service-box bg-cover wow fadeInUp" data-wow-delay=".3s">
+                                    <div class="global-content">
+                                        <div class="content">
+                                            <span class="number">01.</span>
+                                            <h3><a href="service-details.html">Wedding  <br> Services</a></h3>
+                                        </div>
+                                    </div>
+                                    <div class="hover-image bg-cover" style="background-image: url('assets/img/home-2/hover-image1.jpg');"></div>
+                                    <a href="service-details.html" class="icon">
+                                        <i class="fa-solid fa-arrow-up-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- ====== Global Service Box 2 ====== -->
+                            <div class="col-xl-6 col-lg-6 col-md-6">
+                                <div class="global-service-box bg-cover wow fadeInUp" data-wow-delay=".5s">
+                                    <div class="global-content">
+                                        <div class="content">
+                                            <span class="number">02.</span>
+                                            <h3><a href="service-details.html">Corporate <br> Services</a></h3>
+                                        </div>
+                                    </div>
+                                    <div class="hover-image bg-cover" style="background-image: url('assets/img/home-2/hover-image2.jpg');"></div>
+                                    <a href="service-details.html" class="icon">
+                                        <i class="fa-solid fa-arrow-up-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- ====== Global Service Box 3 ====== -->
+                            <div class="col-xl-6 col-lg-6 col-md-6">
+                                <div class="global-service-box bg-cover wow fadeInUp" data-wow-delay=".7s">
+                                    <div class="global-content">
+                                        <div class="content">
+                                            <span class="number">03.</span>
+                                            <h3><a href="service-details.html">Cocktail <br> Services</a></h3>
+                                        </div>
+                                    </div>
+                                    <div class="hover-image bg-cover" style="background-image: url('assets/img/home-2/hover-image3.jpg');"></div>
+                                    <a href="service-details.html" class="icon">
+                                        <i class="fa-solid fa-arrow-up-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- ====== Global Service Box 4 ====== -->
+                            <div class="col-xl-6 col-lg-6 col-md-6">
+                                <div class="global-service-box bg-cover wow fadeInUp" data-wow-delay=".7s">
+                                    <div class="global-content">
+                                        <div class="content">
+                                            <span class="number">04.</span>
+                                            <h3><a href="service-details.html">Holiday <br> Services</a></h3>
+                                        </div>
+                                    </div>
+                                    <div class="hover-image bg-cover" style="background-image: url('assets/img/home-2/hover-image4.jpg');"></div>
+                                    <a href="service-details.html" class="icon">
+                                        <i class="fa-solid fa-arrow-up-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="global-btn text-center mt-5 wow fadeInUp" data-wow-delay=".5s">
+                            <a class="gt-theme-btn-main wow fadeInUp" data-wow-delay=".3s" href="index.html#services">
+                                <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                <span class="gt-theme-btn">Explore More</span>
+                                <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Service Section Start -->
+                <section class="service-section11 fix section-bg section-padding pb-0">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-lg-5">
+                                <div class="service-left-items">
+                                    <div class="section-title mb-0">
+                                        <h6 class="sub-title wow fadeInUp">
+                                            // Featured Services
+                                        </h6>
+                                        <h2 class="text-anim">
+                                            Events We've Served 
+                                        </h2>
+                                    </div>
+                                    <a class="gt-theme-btn-main wow fadeInUp" data-wow-delay=".3s" href="index.html#services">
+                                        <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                        <span class="gt-theme-btn">View More Services</span>
+                                        <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                    </a>
+                                    <div class="service-ai d-none d-lg-block">
+                                        <img src="assets/img/home-2/service/service.jpg" alt="img">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-7">
+                                <div class="service-right-area">
+                                    <div class="service-right-card-items">
+                                        <ul>
+                                            <li>
+                                                <div class="thumb">
+                                                    <img src="assets/img/home-2/service/servive-01.jpg" alt="">
+                                                </div>
+                                                <div class="content">
+                                                    <h3>
+                                                        <a href="service-details.html?service=fusion-wedding">The Fusion Wedding</a>
+                                                    </h3>
+                                                    <p>
+                                                        They wanted to honor both traditions. We delivered a 4-course meal habesha foods with authentic Doro Wot.
+                                                    </p>
+                                                    <a href="service-details.html?service=fusion-wedding" class="link-btn">
+                                                        Read more <i class="fa-solid fa-arrow-up-right"></i>
+                                                    </a>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="thumb">
+                                                    <img src="assets/img/home-2/service/servive-02.jpg" alt="">
+                                                </div>
+                                                <div class="content">
+                                                    <h3>
+                                                        <a href="service-details.html?service=tech-corporate">Tech Corporate Retreat</a>
+                                                    </h3>
+                                                    <p>
+                                                        Efficiency met quality. We branded and delivered meals options in under 30 minutes.
+                                                    </p>
+                                                    <a href="service-details.html?service=tech-corporate" class="link-btn">
+                                                        Read more <i class="fa-solid fa-arrow-up-right"></i>
+                                                    </a>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="thumb">
+                                                    <img src="assets/img/home-2/service/servive-03.jpg" alt="">
+                                                </div>
+                                                <div class="content">
+                                                    <h3>
+                                                        <a href="service-details.html?service=rooftop-cocktail">Rooftop Cocktail Launch</a>
+                                                    </h3>
+                                                    <p>
+                                                        Provide data-driven stratege help companies identifies opportunities, reduce risk and achieve long term of our growth.
+                                                    </p>
+                                                    <a href="service-details.html?service=rooftop-cocktail" class="link-btn">
+                                                        Read more <i class="fa-solid fa-arrow-up-right"></i>
+                                                    </a>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Gallery Section Start -->
+                <section id="gallery" class="gallery-section section-padding">
+                    <div class="container">
+                        <div class="gallery-header">
+                            <h6 class="sub-title wow fadeInUp">
+                               // Gallery
+                            </h6>
+                            <h1 class="gallery-section-title">Our Latest Creations</h1>
+                            <p class="gallery-description">A visual collection of our most recent works - each piece crafted with intention, emotion, and style.</p>
+                        </div>
+
+                        <!-- Gallery Filter Tabs -->
+                        <div class="gallery-filter-container">
+                            <ul class="nav wow fadeInUp" data-wow-delay=".3s">
+                                <li class="nav-item">
+                                    <a class="nav-link active gallery-filter-link" data-filter="all">All</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link gallery-filter-link" data-filter="wedding">Wedding</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link gallery-filter-link" data-filter="corporate">Corporate</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link gallery-filter-link" data-filter="birthday">Birthday</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link gallery-filter-link" data-filter="fasting">Fasting</a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="gallery-grid">
+                            <!-- Gallery Item 1 -->
+                            <div class="gallery-item active" data-category="wedding">
+                                <div class="gallery-item-wrapper">
+                                    <img class="gallery-item-image"
+                                        src="assets/img/gallery/wedding.jpg"
+                                        alt="Wedding Catering">
+                                    <div class="gallery-item-overlay">
+                                        <h1><a href="service-details.html?service=wedding-elegant" style="color: inherit; text-decoration: none;">Elegant Wedding Banquets</a></h1>
+                                        <p>Thoughtfully prepared menus for ceremonies, receptions, and unforgettable celebrations.</p>
+                                        <a class="gt-theme-btn-main" href="service-details.html?service=wedding-elegant">
+                                            <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                            <span class="gt-theme-btn">Learn More</span>
+                                            <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Item 2 -->
+                            <div class="gallery-item active" data-category="corporate">
+                                <div class="gallery-item-wrapper">
+                                    <img class="gallery-item-image"
+                                        src="assets/img/gallery/corporate.jpg"
+                                        alt="Corporate Events">
+                                    <div class="gallery-item-overlay">
+                                        <h1><a href="service-details.html?service=corporate-executive" style="color: inherit; text-decoration: none;">Executive Catering</a></h1>
+                                        <p>Polished meal service for meetings, team lunches, and company events.</p>
+                                        <a class="gt-theme-btn-main" href="service-details.html?service=corporate-executive">
+                                            <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                            <span class="gt-theme-btn">Learn More</span>
+                                            <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Item 3 -->
+                            <div class="gallery-item active" data-category="birthday">
+                                <div class="gallery-item-wrapper">
+                                    <img class="gallery-item-image"
+                                        src="assets/img/gallery/birthday.jpg"
+                                        alt="Birthday Parties">
+                                    <div class="gallery-item-overlay">
+                                        <h1><a href="service-details.html?service=birthday-celebrations" style="color: inherit; text-decoration: none;">Birthday Celebrations</a></h1>
+                                        <p>Fresh dishes and sweet treats made for joyful gatherings.</p>
+                                        <a class="gt-theme-btn-main" href="service-details.html?service=birthday-celebrations">
+                                            <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                            <span class="gt-theme-btn">Learn More</span>
+                                            <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="gallery-grid">
+                            <!-- Gallery Item 1 -->
+                            <div class="gallery-item active" data-category="wedding">
+                                <div class="gallery-item-wrapper">
+                                    <img class="gallery-item-image"
+                                        src="assets/img/gallery/wedding (2).jpg"
+                                        alt="Wedding Catering">
+                                    <div class="gallery-item-overlay">
+                                        <h1><a href="service-details.html?service=wedding-reception" style="color: inherit; text-decoration: none;">Reception Dining</a></h1>
+                                        <p>Served with style for intimate receptions and grand wedding nights.</p>
+                                        <a class="gt-theme-btn-main" href="order.html">
+                                            <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                            <span class="gt-theme-btn">Order Now</span>
+                                            <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Item 2 -->
+                            <div class="gallery-item active" data-category="corporate">
+                                <div class="gallery-item-wrapper">
+                                    <img class="gallery-item-image"
+                                        src="assets/img/gallery/corporate (2).jpg"
+                                        alt="Corporate Events">
+                                    <div class="gallery-item-overlay">
+                                        <h1><a href="service-details.html?service=corporate-business" style="color: inherit; text-decoration: none;">Business Lunches</a></h1>
+                                        <p>Reliable catering for productive sessions and client-facing occasions.</p>
+                                        <a class="gt-theme-btn-main" href="order.html">
+                                            <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                            <span class="gt-theme-btn">Order Now</span>
+                                            <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Item 3 -->
+                            <div class="gallery-item active" data-category="birthday">
+                                <div class="gallery-item-wrapper">
+                                    <img class="gallery-item-image"
+                                        src="assets/img/gallery/birthday (2).jpg"
+                                        alt="Birthday Parties">
+                                    <div class="gallery-item-overlay">
+                                        <h1><a href="service-details.html?service=birthday-kids" style="color: inherit; text-decoration: none;">Kids' Parties</a></h1>
+                                        <p>Fun, flavorful food that keeps every guest happy.</p>
+                                        <a class="gt-theme-btn-main" href="order.html">
+                                            <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                            <span class="gt-theme-btn">Order Now</span>
+                                            <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="gallery-grid">
+                            <!-- Gallery Item 1 -->
+                            <div class="gallery-item active" data-category="wedding">
+                                <div class="gallery-item-wrapper">
+                                    <img class="gallery-item-image"
+                                        src="assets/img/gallery/wedding (3).jpg"
+                                        alt="Wedding Catering">
+                                    <div class="gallery-item-overlay">
+                                        <h1><a href="service-details.html?service=wedding-ceremony" style="color: inherit; text-decoration: none;">Ceremony Feasts</a></h1>
+                                        <p>A warm menu selection designed for memorable wedding moments.</p>
+                                        <a class="gt-theme-btn-main" href="order.html">
+                                            <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                            <span class="gt-theme-btn">Order Now</span>
+                                            <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Item 2 -->
+                            <div class="gallery-item active" data-category="corporate">
+                                <div class="gallery-item-wrapper">
+                                    <img class="gallery-item-image"
+                                        src="assets/img/gallery/corporate4.jpg"
+                                        alt="Corporate Events">
+                                    <div class="gallery-item-overlay">
+                                        <h1><a href="service-details.html?service=corporate-galas" style="color: inherit; text-decoration: none;">Corporate Galas</a></h1>
+                                        <p>Refined catering for launches, awards nights, and special business events.</p>
+                                        <a class="gt-theme-btn-main" href="order.html">
+                                            <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                            <span class="gt-theme-btn">Order Now</span>
+                                            <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Item 3 -->
+                            <div class="gallery-item active" data-category="fasting">
+                                <div class="gallery-item-wrapper">
+                                    <img class="gallery-item-image"
+                                        src="assets/img/gallery/birthday (3).jpg"
+                                        alt="fasting Parties">
+                                    <div class="gallery-item-overlay">
+                                        <h1><a href="service-details.html?service=fasting-sweet" style="color: inherit; text-decoration: none;">Sweet Tables</a></h1>
+                                        <p>Crowd-pleasing bites and dessert options for birthday celebrations.</p>
+                                        <a class="gt-theme-btn-main" href="order.html">
+                                            <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                            <span class="gt-theme-btn">Order Now</span>
+                                            <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="gallery-grid">
+                            <!-- Gallery Item 1 -->
+                            <div class="gallery-item active" data-category="fasting">
+                                <div class="gallery-item-wrapper">
+                                    <img class="gallery-item-image"
+                                        src="assets/img/gallery/fasting.jpg"
+                                        alt="Fasting Catering">
+                                    <div class="gallery-item-overlay">
+                                        <h1><a href="service-details.html?service=fasting-meals" style="color: inherit; text-decoration: none;">Fasting Meals</a></h1>
+                                        <p>Wholesome plant-based dishes prepared for seasonal dining.</p>
+                                        <a class="gt-theme-btn-main" href="order.html">
+                                            <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                            <span class="gt-theme-btn">Order Now</span>
+                                            <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Item 2 -->
+                            <div class="gallery-item active" data-category="fasting">
+                                <div class="gallery-item-wrapper">
+                                    <img class="gallery-item-image"
+                                        src="assets/img/gallery/corporate (3).jpg"
+                                        alt="Corporate Events">
+                                    <div class="gallery-item-overlay">
+                                        <h1><a href="service-details.html?service=fasting-seasonal" style="color: inherit; text-decoration: none;">Seasonal Dining</a></h1>
+                                        <p>Balanced fasting-friendly meals with rich flavor and variety.</p>
+                                        <a class="gt-theme-btn-main" href="order.html">
+                                            <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                            <span class="gt-theme-btn">Order Now</span>
+                                            <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Gallery Item 3 -->
+                            <div class="gallery-item active" data-category="birthday">
+                                <div class="gallery-item-wrapper">
+                                    <img class="gallery-item-image"
+                                        src="assets/img/gallery/birthday (4).jpg"
+                                        alt="Birthday Parties">
+                                    <div class="gallery-item-overlay">
+                                        <h1><a href="service-details.html?service=birthday-desserts" style="color: inherit; text-decoration: none;">Celebration Desserts</a></h1>
+                                        <p>Colorful cakes and treats to finish the party on a high note.</p>
+                                        <a class="gt-theme-btn-main" href="order.html">
+                                            <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                            <span class="gt-theme-btn">Order Now</span>
+                                            <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Brand Section Start -->
+                <div class="brand-section section-padding pt-0">
+                    <div class="swiper brand-slider">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="brand-box-1">
+                                <span class="brand-img-1">
+                                    <img src="assets/img/home-1/brand/brand-1.png" alt="img">
+                                </span>
+                                <span class="brand-img-1">
+                                    <img src="assets/img/home-1/brand/brand-1.png" alt="img">
+                                </span>
+                                </div>
+                            </div>
+                             <div class="swiper-slide">
+                                <div class="brand-box-1">
+                                <span class="brand-img-1">
+                                    <img src="assets/img/home-1/brand/brand-2.png" alt="img">
+                                </span>
+                                <span class="brand-img-1">
+                                    <img src="assets/img/home-1/brand/brand-2.png" alt="img">
+                                </span>
+                                </div>
+                            </div>
+                             <div class="swiper-slide">
+                                <div class="brand-box-1">
+                                <span class="brand-img-1">
+                                    <img src="assets/img/home-1/brand/brand-3.png" alt="img">
+                                </span>
+                                <span class="brand-img-1">
+                                    <img src="assets/img/home-1/brand/brand-3.png" alt="img">
+                                </span>
+                                </div>
+                            </div>
+                             <div class="swiper-slide">
+                                <div class="brand-box-1">
+                                <span class="brand-img-1">
+                                    <img src="assets/img/home-1/brand/brand-4.png" alt="img">
+                                </span>
+                                <span class="brand-img-1">
+                                    <img src="assets/img/home-1/brand/brand-4.png" alt="img">
+                                </span>
+                                </div>
+                            </div>
+                             <div class="swiper-slide">
+                                <div class="brand-box-1">
+                                <span class="brand-img-1">
+                                    <img src="assets/img/home-1/brand/brand-5.png" alt="img">
+                                </span>
+                                <span class="brand-img-1">
+                                    <img src="assets/img/home-1/brand/brand-5.png" alt="img">
+                                </span>
+                                </div>
+                            </div>
+                             <div class="swiper-slide">
+                                <div class="brand-box-1">
+                                <span class="brand-img-1">
+                                    <img src="assets/img/home-1/brand/brand-6.png" alt="img">
+                                </span>
+                                <span class="brand-img-1">
+                                    <img src="assets/img/home-1/brand/brand-6.png" alt="img">
+                                </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Testimonial Section Start -->
+                <section class="testimonial-section section-padding">
+                    <div class="container">
+                        <div class="section-title text-center">
+                            <h6 class="sub-title wow fadeInUp">
+                                // Testimonial
+                            </h6>
+                            <h2 class="text-anim">
+                                Customer Feedback <br> <span>Success Stories.</span>
+                            </h2>
+                        </div>
+                        <div class="testimonial-warpper">
+                            <div class="testi-client">
+                                <div class="swiper testimonial-thumbs">
+                                    <div class="swiper-wrapper">
+                                        <div class="swiper-slide">
+                                            <div class="client-img">
+                                                <img src="assets/img/home-1/testimonial/client-1.png" alt="img">
+                                            </div>
+                                        </div>
+                                         <div class="swiper-slide">
+                                            <div class="client-img">
+                                                <img src="assets/img/home-1/testimonial/client-2.png" alt="img">
+                                            </div>
+                                        </div>
+                                         <div class="swiper-slide">
+                                            <div class="client-img">
+                                                <img src="assets/img/home-1/testimonial/client-3.png" alt="img">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper testimonial-slider-content">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide">
+                                         <div class="testimonial-content-1">
+                                            <h3>
+                                               “Great food and professional service. They handled our wedding perfectly. Guests loved the mix of Ethiopian and western dishes.”
+                                            </h3>
+                                            <div class="testi-info">
+                                                <h4>
+                                                    Hanna
+                                                </h4>
+                                                <p>Hanna & Michael Wedding</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                         <div class="testimonial-content-1">
+                                            <h3>
+                                               “Used them for a corporate lunch. Food arrived on time, hot, and delicious. Will book again.”
+                                            </h3>
+                                            <div class="testi-info">
+                                                <h4>
+                                                    David
+                                                </h4>
+                                                <p>Green Tech Solutions</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                         <div class="testimonial-content-1">
+                                            <h3>
+                                                “The cake was beautiful and tasted even better. Highly recommend.”
+                                            </h3>
+                                            <div class="testi-info">
+                                                <h4>
+                                                    Meron
+                                                </h4>
+                                                <p>Meron Family Celebration</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-dot text-center mt-4">
+                                    <div class="dot2"></div>
+                                </div>
+                            </div>
+                            <div class="array-button">
+                                <button class="array-prev"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button class="array-next"><i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contact Section Start -->
+                <section id="contact" class="contact-section fix section-padding pt-0">
+                    <div class="container">
+                        <div class="section-title text-center mb-12">
+                            <h6 class="sub-title wow fadeInUp">
+                                // get in touch
+                            </h6>
+                            <h2 class="text-anim">
+                               Our Contact Information
+                            </h2>
+                        </div>
+                        <div class="row mb-5">
+                            <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".3s">
+                                <div class="contact-info-box">
+                                    <div class="icon">
+                                        <i class="fa-sharp fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div class="content">
+                                        <h4>Our address</h4>
+                                        <p>Legahar, Addis Ababa, Ethiopia</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".5s">
+                                <div class="contact-info-box">
+                                    <div class="icon">
+                                      <i class="fa-solid fa-phone-xmark"></i>
+                                    </div>
+                                    <div class="content">
+                                        <h4>Contact number</h4>
+                                        <p>
+                                            <a class="d-block" href="tel:+251919747309">Mobile: +251 919 747 309</a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".7s">
+                                <div class="contact-info-box">
+                                    <div class="icon">
+                                        <i class="fa-regular fa-clock-two-thirty"></i>
+                                    </div>
+                                    <div class="content">
+                                        <h4>Open hour</h4>
+                                        <p>Mon - Sat: 8:00 -  8:00</p>
+                                        <p>Sunday: By Appointment</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-wrapper">
+                            <div class="row g-4">
+                                <div class="col-lg-6">
+                                    <div class="contact-map">
+                                    <iframe src="https://maps.google.com/maps?q=9.011785299725227,38.75396350276099&output=embed" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="contact-box-items">
+                                        <h2 class="text-anim">Send Us A Message.</h2>
+                                        <form action="contact.php" id="contact-form" class="contact-form-box">
+                                            <div class="row g-4 align-items-center">
+                                                <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".3s">
+                                                    <div class="form-clt">
+                                                        <input type="text" placeholder="Full name *">
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".5s">
+                                                    <div class="form-clt">
+                                                        <input type="text" placeholder="Email address *">
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".3s">
+                                                    <div class="form-clt">
+                                                        <input type="text" placeholder="Phone number *">
+                                                    </div>
+                                                </div>
+                                                 <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".5s">
+                                                    <div class="form-clt">
+                                                        <div class="form">
+                                                            <select class="single-select w-100">
+                                                                <option>Chose a service</option>
+                                                                <option>Wedding Catering</option>
+                                                                <option>Corporate Events</option>
+                                                                <option>Private Parties</option>
+                                                                <option>Holiday Celebrations</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12 wow fadeInUp" data-wow-delay=".3s">
+                                                    <div class="form-clt">
+                                                        <textarea name="message" placeholder="Type your message"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12 wow fadeInUp" data-wow-delay=".5s">
+                                                    <button class="gt-theme-btn-main" type="submit">
+                                                        <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                                        <span class="gt-theme-btn">Send Now</span>
+                                                        <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer Section Start -->
+                <footer class="footer-section fix section-bg">
+                    <div class="right-shape">
+                        <img src="assets/img/home-2/hero/hero-light.png" alt="img">
+                    </div>
+                    <div class="container">
+                         <div class="cta-newsletter-wrapper">
+                            <h2 class="text-anim">
+                               Let’s Talk to your Events
+                            </h2>
+                            <a class="gt-theme-btn-main wow fadeInUp" data-wow-delay=".7s" href="index.html#contact">
+                                <span class="gt-theme-btn-arrow-left"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                                <span class="gt-theme-btn">Call Us</span>
+                                <span class="gt-theme-btn-arrow-right"> <i class="fa-solid fa-arrow-up-right"></i> </span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="footer-area">
+                        <div class="container">
+                            <div class="footer-widget-wrapper">
+                                <div class="row justify-content-between">
+                                    <div class="col-xl-4 col-lg-5 col-md-6 wow fadeInUp" data-wow-delay=".2s">
+                                        <div class="footer-widget-items">
+                                            <div class="widget-head">
+                                                <a href="index.html#home" class="footer-logo">
+                                                    <img src="assets/img/logo/white-logo.png" alt="EKD Catering Services">
+                                                </a>
+                                            </div>
+                                            <div class="footer-content">
+                                                <p>
+                                                    EKD Catering Services provides full-service catering for weddings, corporate events, private celebrations, and custom menus across Addis Ababa.
+                                                </p>
+                                                <div class="social-icon d-flex align-items-center">
+                                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                                    <a href="#"><i class="fab fa-twitter"></i></a>
+                                                    <a href="#"><i class="fab fa-vimeo-v"></i></a>
+                                                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-2 col-lg-3 col-md-6 wow fadeInUp" data-wow-delay=".4s">
+                                        <div class="footer-widget-items">
+                                            <div class="widget-head">
+                                                <h3>Quick Links</h3>
+                                            </div>
+                                            <ul class="gt-list-area">
+                                                <li>
+                                                    <a href="index.html#home">
+                                                        Home
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="index.html#about">
+                                                        About Us
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="index.html#services">
+                                                       Services
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="index.html#gallery">
+                                                       Gallery
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="index.html#contact">
+                                                       Contact
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="order.html">
+                                                       Order Now
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-3 ps-lg-0 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".6s">
+                                        <div class="footer-widget-items">
+                                            <div class="widget-head">
+                                                <h3>Our Services</h3>
+                                            </div>
+                                            <ul class="gt-list-area">
+                                                <li>
+                                                    <a href="index.html#services">
+                                                       Wedding Catering
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="index.html#services">
+                                                      Corporate Events
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="index.html#services">
+                                                       Private Parties
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="index.html#services">
+                                                       Buffet Catering
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="index.html#services">
+                                                      Ethiopian Cuisine
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="index.html#services">
+                                                       Custom Menus
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".8s">
+                                        <div class="footer-widget-items">
+                                            <div class="widget-head">
+                                                <h3>Get in touch</h3>
+                                            </div>
+                                            <ul class="contact-list">
+                                                <li>
+                                                    Addis Ababa — <br>
+                                                </li>
+                                                <li>
+                                                    <a href="tel:+251911234567">+251 911 234 567</a>
+                                                </li>
+                                                <li>
+                                                    Mon-Sat 8:00am - 8:00pm
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer-bottom">
+                            <div class="container">
+                                 <div class="footer-bottom-wrapper">
+                                    <p class="wow fadeInUp" data-wow-delay=".3s">
+                                        © 2026 Powered by <b>EKD Tech Solutions.</b> All rights reserved.
+                                    </p>
+                                    <ul class="footer-list wow fadeInUp" data-wow-delay=".7s">
+                                        <li>
+                                            <a href="index.html#contact">Privacy policy</a>
+                                        </li>
+                                        <li>।</li>
+                                        <li>
+                                            <a href="index.html#contact">Terms & conditions</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+       
+
+        
+        <!--<< All JS Plugins >>-->
+        <script src="assets/js/jquery-3.7.1.min.js"></script>
+        <!--<< Viewport Js >>-->
+        <script src="assets/js/viewport.jquery.js"></script>
+        <!--<< Bootstrap Js >>-->
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <!--<< Gsap Min Js >>-->
+        <script src="assets/js/gsap.min.js"></script>
+        <!--<< ScrollTrigger Min Js >>-->
+        <script src="assets/js/ScrollTrigger.min.js"></script>
+        <!--<< ScrollSmoother Min Js >>-->
+        <script src="assets/js/ScrollSmoother.min.js"></script>
+        <!--<< ScrollToPlugin Min Js >>-->
+        <script src="assets/js/ScrollToPlugin.min.js"></script>
+        <!--<< SplitText Min Js >>-->
+        <script src="assets/js/SplitText.min.js"></script>
+        <!--<< TextPlugin Min Js >>-->
+        <script src="assets/js/TextPlugin.js"></script>
+         <!--<< Chroma Min Js >>-->
+        <script src="assets/js/chroma.min.js"></script>
+        <!--<< nice-selec Js >>-->
+        <script src="assets/js/jquery.nice-select.min.js"></script>
+        <!--<< Waypoints Js >>-->
+        <script src="assets/js/jquery.waypoints.js"></script>
+        <!--<< Counterup Js >>-->
+        <script src="assets/js/jquery.counterup.min.js"></script>
+        <!--<< Swiper Slider Js >>-->
+        <script src="assets/js/swiper-bundle.min.js"></script>
+        <!--<< MeanMenu Js >>-->
+        <script src="assets/js/jquery.meanmenu.min.js"></script>
+        <!--<< Parallaxie Js >>-->
+        <script src="assets/js/parallaxie.js"></script>
+        <!--<< Magnific Popup Js >>-->
+        <script src="assets/js/jquery.magnific-popup.min.js"></script>
+        <!--<< Wow Animation Js >>-->
+        <script src="assets/js/wow.min.js"></script>
+        <!--<< Main.js >>-->
+        <script src="assets/js/main.js"></script>
+
+        <!-- Gallery Filter Script -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const gallerySection = document.querySelector('#gallery');
+                const filterLinks = Array.from(document.querySelectorAll('.gallery-filter-link'));
+                const galleryGrids = gallerySection ? Array.from(gallerySection.querySelectorAll('.gallery-grid')) : [];
+                const galleryItems = galleryGrids.flatMap(grid => Array.from(grid.querySelectorAll('.gallery-item')));
+                const primaryGalleryGrid = galleryGrids[0];
+                const originalGridItems = galleryGrids.map(grid => Array.from(grid.children));
+
+                const setActiveFilterLink = activeLink => {
+                    filterLinks.forEach(link => {
+                        link.classList.toggle('active', link === activeLink);
+                    });
+                };
+
+                const restoreAllGalleryRows = () => {
+                    galleryGrids.forEach((grid, index) => {
+                        originalGridItems[index].forEach(item => {
+                            item.classList.add('active');
+                            grid.appendChild(item);
+                        });
+                        grid.classList.remove('is-hidden');
+                    });
+                };
+
+                const showFilteredGallery = filter => {
+                    if (!primaryGalleryGrid) {
+                        return;
+                    }
+
+                    const matchingItems = galleryItems.filter(item => item.getAttribute('data-category') === filter);
+
+                    galleryItems.forEach(item => {
+                        item.classList.toggle('active', item.getAttribute('data-category') === filter);
+                    });
+
+                    galleryGrids.forEach((grid, index) => {
+                        if (grid === primaryGalleryGrid) {
+                            grid.classList.remove('is-hidden');
+                            return;
+                        }
+
+                        originalGridItems[index].forEach(item => {
+                            grid.appendChild(item);
+                        });
+                        grid.classList.add('is-hidden');
+                    });
+
+                    matchingItems.forEach(item => {
+                        primaryGalleryGrid.appendChild(item);
+                    });
+                };
+
+                filterLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+
+                        const filter = this.getAttribute('data-filter');
+                        setActiveFilterLink(this);
+
+                        if (filter === 'all') {
+                            restoreAllGalleryRows();
+                            return;
+                        }
+
+                        showFilteredGallery(filter);
+                    });
+                });
+
+                restoreAllGalleryRows();
+
+                // Set active navigation link based on current page
+                const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+                const navLinks = document.querySelectorAll('#mobile-menu ul li a');
+
+                navLinks.forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // Bottom Navigation for Mobile
+            const bottomNavLinks = document.querySelectorAll('.bottom-nav-link');
+            const sections = ['#home', '#about', '#services', '#gallery', '#contact'];
+
+            function updateBottomNav() {
+                const scrollPosition = window.scrollY + 100;
+
+                sections.forEach((sectionId, index) => {
+                    const section = document.querySelector(sectionId);
+                    if (section) {
+                        const sectionTop = section.offsetTop;
+                        const sectionBottom = sectionTop + section.offsetHeight;
+
+                        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                            bottomNavLinks.forEach(link => link.classList.remove('active'));
+                            if (bottomNavLinks[index]) {
+                                bottomNavLinks[index].classList.add('active');
+                            }
+                        }
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', updateBottomNav);
+            bottomNavLinks.forEach((link, index) => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                        bottomNavLinks.forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                    }
+                });
+            });
+            updateBottomNav();
+        </script>
+
+        <!-- Mobile Bottom Navigation Bar -->
+        <nav class="bottom-navigation">
+            <a href="#home" class="bottom-nav-link active" aria-label="Home">
+                <i class="fas fa-home"></i>
+                <span class="bottom-nav-label">Home</span>
+            </a>
+            <a href="#about" class="bottom-nav-link" aria-label="About Us">
+                <i class="fas fa-info-circle"></i>
+                <span class="bottom-nav-label">About</span>
+            </a>
+            <a href="#services" class="bottom-nav-link" aria-label="Services">
+                <i class="fas fa-concierge-bell"></i>
+                <span class="bottom-nav-label">Services</span>
+            </a>
+            <a href="#gallery" class="bottom-nav-link" aria-label="Gallery">
+                <i class="fas fa-images"></i>
+                <span class="bottom-nav-label">Gallery</span>
+            </a>
+            <a href="#contact" class="bottom-nav-link" aria-label="Contact Us">
+                <i class="fas fa-envelope"></i>
+                <span class="bottom-nav-label">Contact</span>
+            </a>
+        </nav>
+
+    </body>
+</html>

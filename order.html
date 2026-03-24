@@ -2158,10 +2158,15 @@
                     const tax = subtotal * 0.1;
                     const total = subtotal + serviceFee + tax;
 
-                    document.getElementById('subtotal').textContent = 'Br ' + subtotal.toFixed(2);
-                    document.getElementById('serviceFee').textContent = 'Br ' + serviceFee.toFixed(2);
-                    document.getElementById('tax').textContent = 'Br ' + tax.toFixed(2);
-                    document.getElementById('totalPrice').textContent = 'Br ' + total.toFixed(2);
+                    const subtotalEl = document.getElementById('subtotal');
+                    const serviceFeeEl = document.getElementById('serviceFee');
+                    const taxEl = document.getElementById('tax');
+                    const totalPriceEl = document.getElementById('totalPrice');
+
+                    if (subtotalEl) subtotalEl.textContent = 'Br ' + subtotal.toFixed(2);
+                    if (serviceFeeEl) serviceFeeEl.textContent = 'Br ' + serviceFee.toFixed(2);
+                    if (taxEl) taxEl.textContent = 'Br ' + tax.toFixed(2);
+                    if (totalPriceEl) totalPriceEl.textContent = 'Br ' + total.toFixed(2);
                 }
 
                 updateFileDisplay() {

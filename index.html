@@ -2345,34 +2345,6 @@
                             </div>
                         </form>
 
-                        <!-- Pricing Summary Sidebar -->
-                        <aside class="pricing-summary">
-                            <h4>Order Summary</h4>
-                            <div id="pricingSummary">
-                                <div class="pricing-item">
-                                    <span class="pricing-item-name">Subtotal</span>
-                                    <span class="pricing-item-value" id="subtotal">Br 0.00</span>
-                                </div>
-                                <div class="pricing-item">
-                                    <span class="pricing-item-name">Service Fee (15%)</span>
-                                    <span class="pricing-item-value" id="serviceFee">Br 0.00</span>
-                                </div>
-                                <div class="pricing-item">
-                                    <span class="pricing-item-name">Tax (10%)</span>
-                                    <span class="pricing-item-value" id="tax">Br 0.00</span>
-                                </div>
-                                <div class="pricing-divider"></div>
-                                <div class="pricing-total">
-                                    <span>Total</span>
-                                    <span class="pricing-total-value" id="totalPrice">Br 0.00</span>
-                                </div>
-                            </div>
-
-                            <div class="pricing-actions">
-                                <button type="button" class="btn-save-draft" id="saveDraftBtn">💾 Save Draft</button>
-                                <button type="button" class="btn-reset" id="resetBtn">🔄 Reset Form</button>
-                            </div>
-                        </aside>
                     </div>
                 </div>
             </div>
@@ -3255,15 +3227,9 @@
             /* Order Wrapper */
             .order-wrapper {
                 display: grid;
-                grid-template-columns: 1fr 380px;
+                grid-template-columns: 1fr;
                 gap: 30px;
                 margin-bottom: 50px;
-            }
-
-            @media (max-width: 1024px) {
-                .order-wrapper {
-                    grid-template-columns: 1fr;
-                }
             }
 
             @media (max-width: 768px) {

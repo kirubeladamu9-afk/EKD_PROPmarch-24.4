@@ -3368,6 +3368,12 @@
                     const resetBtn = document.getElementById('resetBtn');
                     const saveDraftBtn = document.getElementById('saveDraftBtn');
 
+                    // Guard against null elements
+                    if (!form || !nextBtn || !prevBtn || !submitBtn) {
+                        console.error('Required form elements not found');
+                        return;
+                    }
+
                     // Event type selection
                     document.querySelectorAll('.event-type-card').forEach(card => {
                         card.addEventListener('click', (e) => {
@@ -3421,21 +3427,30 @@
                     });
 
                     // Guest count input
-                    document.getElementById('guestCount').addEventListener('change', () => {
-                        this.formData.guestCount = document.getElementById('guestCount').value;
-                        this.saveDraft();
-                    });
+                    const guestCount = document.getElementById('guestCount');
+                    if (guestCount) {
+                        guestCount.addEventListener('change', () => {
+                            this.formData.guestCount = guestCount.value;
+                            this.saveDraft();
+                        });
+                    }
 
                     // Event date/time
-                    document.getElementById('eventDate').addEventListener('change', () => {
-                        this.formData.eventDate = document.getElementById('eventDate').value;
-                        this.saveDraft();
-                    });
+                    const eventDate = document.getElementById('eventDate');
+                    if (eventDate) {
+                        eventDate.addEventListener('change', () => {
+                            this.formData.eventDate = eventDate.value;
+                            this.saveDraft();
+                        });
+                    }
 
-                    document.getElementById('eventTime').addEventListener('change', () => {
-                        this.formData.eventTime = document.getElementById('eventTime').value;
-                        this.saveDraft();
-                    });
+                    const eventTime = document.getElementById('eventTime');
+                    if (eventTime) {
+                        eventTime.addEventListener('change', () => {
+                            this.formData.eventTime = eventTime.value;
+                            this.saveDraft();
+                        });
+                    }
 
                     // Service type
                     document.querySelectorAll('input[name="serviceType"]').forEach(radio => {
@@ -3446,26 +3461,38 @@
                     });
 
                     // Location
-                    document.getElementById('location').addEventListener('change', () => {
-                        this.formData.location = document.getElementById('location').value;
-                        this.saveDraft();
-                    });
+                    const location = document.getElementById('location');
+                    if (location) {
+                        location.addEventListener('change', () => {
+                            this.formData.location = location.value;
+                            this.saveDraft();
+                        });
+                    }
 
                     // Personal details
-                    document.getElementById('fullName').addEventListener('change', () => {
-                        this.formData.fullName = document.getElementById('fullName').value;
-                        this.saveDraft();
-                    });
+                    const fullName = document.getElementById('fullName');
+                    if (fullName) {
+                        fullName.addEventListener('change', () => {
+                            this.formData.fullName = fullName.value;
+                            this.saveDraft();
+                        });
+                    }
 
-                    document.getElementById('email').addEventListener('change', () => {
-                        this.formData.email = document.getElementById('email').value;
-                        this.saveDraft();
-                    });
+                    const email = document.getElementById('email');
+                    if (email) {
+                        email.addEventListener('change', () => {
+                            this.formData.email = email.value;
+                            this.saveDraft();
+                        });
+                    }
 
-                    document.getElementById('phone').addEventListener('change', () => {
-                        this.formData.phone = document.getElementById('phone').value;
-                        this.saveDraft();
-                    });
+                    const phone = document.getElementById('phone');
+                    if (phone) {
+                        phone.addEventListener('change', () => {
+                            this.formData.phone = phone.value;
+                            this.saveDraft();
+                        });
+                    }
 
                     // Dietary preferences
                     document.querySelectorAll('input[name="dietary"]').forEach(checkbox => {
@@ -3475,50 +3502,67 @@
                     });
 
                     // Special requests
-                    document.getElementById('specialRequests').addEventListener('change', () => {
-                        this.formData.specialRequests = document.getElementById('specialRequests').value;
-                        this.saveDraft();
-                    });
+                    const specialRequests = document.getElementById('specialRequests');
+                    if (specialRequests) {
+                        specialRequests.addEventListener('change', () => {
+                            this.formData.specialRequests = specialRequests.value;
+                            this.saveDraft();
+                        });
+                    }
 
                     // Ethiopian setup
-                    document.getElementById('ethiopianSetup').addEventListener('change', () => {
-                        this.formData.ethiopianSetup = document.getElementById('ethiopianSetup').checked;
-                        this.saveDraft();
-                    });
+                    const ethiopianSetup = document.getElementById('ethiopianSetup');
+                    if (ethiopianSetup) {
+                        ethiopianSetup.addEventListener('change', () => {
+                            this.formData.ethiopianSetup = ethiopianSetup.checked;
+                            this.saveDraft();
+                        });
+                    }
 
                     // Payment method
-                    document.querySelector('select[name="paymentMethod"]').addEventListener('change', () => {
-                        this.formData.paymentMethod = document.querySelector('select[name="paymentMethod"]').value;
-                        this.saveDraft();
-                    });
+                    const paymentMethodSelect = document.querySelector('select[name="paymentMethod"]');
+                    if (paymentMethodSelect) {
+                        paymentMethodSelect.addEventListener('change', () => {
+                            this.formData.paymentMethod = paymentMethodSelect.value;
+                            this.saveDraft();
+                        });
+                    }
 
                     // File upload
                     const uploadArea = document.getElementById('uploadArea');
                     const fileInput = document.getElementById('fileInput');
 
-                    uploadArea.addEventListener('click', () => fileInput.click());
-                    uploadArea.addEventListener('dragover', (e) => {
-                        e.preventDefault();
-                        uploadArea.style.backgroundColor = 'rgba(131, 57, 255, 0.15)';
-                    });
-                    uploadArea.addEventListener('dragleave', () => {
-                        uploadArea.style.backgroundColor = 'rgba(131, 57, 255, 0.02)';
-                    });
-                    uploadArea.addEventListener('drop', (e) => {
-                        e.preventDefault();
-                        uploadArea.style.backgroundColor = 'rgba(131, 57, 255, 0.02)';
-                        fileInput.files = e.dataTransfer.files;
-                        this.updateFileDisplay();
-                    });
+                    if (uploadArea && fileInput) {
+                        uploadArea.addEventListener('click', () => fileInput.click());
+                        uploadArea.addEventListener('dragover', (e) => {
+                            e.preventDefault();
+                            uploadArea.style.backgroundColor = 'rgba(131, 57, 255, 0.15)';
+                        });
+                        uploadArea.addEventListener('dragleave', () => {
+                            uploadArea.style.backgroundColor = 'rgba(131, 57, 255, 0.02)';
+                        });
+                        uploadArea.addEventListener('drop', (e) => {
+                            e.preventDefault();
+                            uploadArea.style.backgroundColor = 'rgba(131, 57, 255, 0.02)';
+                            fileInput.files = e.dataTransfer.files;
+                            this.updateFileDisplay();
+                        });
 
-                    fileInput.addEventListener('change', () => this.updateFileDisplay());
+                        fileInput.addEventListener('change', () => this.updateFileDisplay());
+                    }
 
                     // Navigation
                     nextBtn.addEventListener('click', () => this.nextStep());
                     prevBtn.addEventListener('click', () => this.previousStep());
                     submitBtn.addEventListener('click', (e) => this.submitOrder(e));
-                    resetBtn.addEventListener('click', () => this.resetForm());
-                    saveDraftBtn.addEventListener('click', () => this.saveDraft());
+
+                    // Optional buttons that may not exist
+                    if (resetBtn) {
+                        resetBtn.addEventListener('click', () => this.resetForm());
+                    }
+                    if (saveDraftBtn) {
+                        saveDraftBtn.addEventListener('click', () => this.saveDraft());
+                    }
 
                     form.addEventListener('submit', (e) => this.submitOrder(e));
                 }
@@ -3903,13 +3947,29 @@
                 }
 
                 resetForm() {
-                    document.getElementById('orderForm').style.display = 'block';
-                    document.getElementById('formActions').style.display = 'flex';
-                    document.getElementById('successConfirmation').style.display = 'none';
+                    const orderForm = document.getElementById('orderForm');
+                    const formActions = document.getElementById('formActions');
+                    const successConfirmation = document.getElementById('successConfirmation');
+                    const fileInput = document.getElementById('fileInput');
+                    const uploadedFiles = document.getElementById('uploadedFiles');
 
-                    document.getElementById('orderForm').reset();
-                    document.getElementById('fileInput').value = '';
-                    document.getElementById('uploadedFiles').innerHTML = '';
+                    if (orderForm) {
+                        orderForm.style.display = 'block';
+                        orderForm.reset();
+                    }
+                    if (formActions) {
+                        formActions.style.display = 'flex';
+                    }
+                    if (successConfirmation) {
+                        successConfirmation.style.display = 'none';
+                    }
+                    if (fileInput) {
+                        fileInput.value = '';
+                    }
+                    if (uploadedFiles) {
+                        uploadedFiles.innerHTML = '';
+                    }
+
                     document.querySelectorAll('.qty-input').forEach(input => input.value = 0);
                     this.currentStep = 1;
                     this.showStep(1);

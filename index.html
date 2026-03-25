@@ -212,6 +212,151 @@
                 box-shadow: 0 0 8px rgba(var(--theme-rgb, 255, 77, 77), 0.5);
             }
 
+            /* Search Icon Button Styles */
+            .search-popup-toggle {
+                background: none;
+                border: none;
+                font-size: 20px;
+                cursor: pointer;
+                color: var(--white);
+                padding: 8px 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease;
+                margin-right: 12px;
+            }
+
+            .search-popup-toggle:hover {
+                color: var(--theme);
+                transform: scale(1.1);
+            }
+
+            .search-popup-toggle i {
+                pointer-events: none;
+            }
+
+            /* Search Popup Styles */
+            .search-popup {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 9999;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .search-popup.active {
+                display: flex;
+            }
+
+            .search-popup:not(.active) {
+                display: none;
+            }
+
+            .search-popup__overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.7);
+                cursor: pointer;
+                z-index: 1;
+            }
+
+            .search-popup__content {
+                position: relative;
+                z-index: 10;
+                background: var(--bg);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 40px 30px;
+                width: 90%;
+                max-width: 600px;
+                animation: slideIn 0.3s ease;
+            }
+
+            @keyframes slideIn {
+                from {
+                    opacity: 0;
+                    transform: scale(0.95);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+
+            .search-popup__form {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+            }
+
+            .search-popup__form input {
+                flex: 1;
+                padding: 12px 16px;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                background: var(--bg);
+                color: var(--white);
+                font-size: 16px;
+                transition: all 0.3s ease;
+            }
+
+            .search-popup__form input:focus {
+                outline: none;
+                border-color: var(--theme);
+                box-shadow: 0 0 0 3px rgba(131, 57, 255, 0.1);
+            }
+
+            .search-popup__form input::placeholder {
+                color: var(--text);
+            }
+
+            .search-popup__form .search-btn {
+                padding: 12px 20px;
+                background: var(--theme);
+                border: none;
+                border-radius: 6px;
+                color: white;
+                cursor: pointer;
+                font-size: 16px;
+                transition: all 0.3s ease;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .search-popup__form .search-btn:hover {
+                background: #7a3dda;
+                transform: translateY(-2px);
+            }
+
+            /* Responsive search popup */
+            @media (max-width: 600px) {
+                .search-popup__content {
+                    width: 95%;
+                    padding: 30px 20px;
+                }
+
+                .search-popup__form {
+                    flex-direction: column;
+                }
+
+                .search-popup__form input {
+                    width: 100%;
+                }
+
+                .search-popup__form .search-btn {
+                    width: 100%;
+                }
+            }
+
             /* Responsive Gallery Styles */
             @media (max-width: 1024px) {
                 .gallery-section {
@@ -641,10 +786,13 @@
                                 </div>
                             </div>
                             <div class="header-right d-flex justify-content-end align-items-center">
+                                <button type="button" class="search-popup-toggle header-icon" aria-label="Open search">
+                                    <i class="fa-regular fa-magnifying-glass"></i>
+                                </button>
                                 <a href="#" class="main-header__cart cart-icon-large">
                                     <i class="fa-regular fa-bag-shopping"></i>
                                 </a>
-                                
+
                                 <div class="header__hamburger my-auto">
                                     <div class="sidebar__toggle">
                                         <div class="gt-theme-btn-main">
@@ -662,7 +810,7 @@
         </header>
     
         <!-- Search Start -->
-        <div class="search-popup" style="display: none;">
+        <div class="search-popup">
             <div class="search-popup__overlay search-toggler"></div>
             <div class="search-popup__content style-2">
                 <form role="search" method="get" class="search-popup__form" action="#">
@@ -5063,6 +5211,38 @@
                         dishesWrapper.style.display = 'none';
                     }
                 }
+            }
+
+            // Initialize search popup
+            const searchPopupToggle = document.querySelector('.search-popup-toggle');
+            const searchPopup = document.querySelector('.search-popup');
+            const searchToggler = document.querySelector('.search-toggler');
+            const searchInput = document.getElementById('search');
+
+            if (searchPopupToggle && searchPopup) {
+                // Open search popup when icon is clicked
+                searchPopupToggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    searchPopup.classList.add('active');
+                    if (searchInput) {
+                        searchInput.focus();
+                    }
+                });
+
+                // Close search popup when overlay is clicked
+                if (searchToggler) {
+                    searchToggler.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        searchPopup.classList.remove('active');
+                    });
+                }
+
+                // Close search popup when Escape key is pressed
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && searchPopup.classList.contains('active')) {
+                        searchPopup.classList.remove('active');
+                    }
+                });
             }
         </script>
 

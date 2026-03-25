@@ -1853,13 +1853,17 @@
                             <div class="progress-circle">1</div>
                             <div class="progress-label">Event Type</div>
                         </div>
+                        <div class="progress-step" data-step="2">
+                            <div class="progress-circle">2</div>
+                            <div class="progress-label">Menu</div>
+                        </div>
                         <div class="progress-step" data-step="3">
                             <div class="progress-circle">3</div>
                             <div class="progress-label">Details</div>
                         </div>
                         <div class="progress-step" data-step="4">
                             <div class="progress-circle">4</div>
-                            <div class="progress-label">Information</div>
+                            <div class="progress-label">Info</div>
                         </div>
                         <div class="progress-step" data-step="5">
                             <div class="progress-circle">5</div>
@@ -1905,6 +1909,17 @@
                                 <div class="form-error" id="eventTypeError">Please select an event type</div>
                             </div>
 
+                            <!-- Step 2: Menu Selection -->
+                            <div class="form-step" data-step="2">
+                                <div class="form-step-header">
+                                    <h3>Choose Your Menu</h3>
+                                    <p>Select dishes from our curated menus</p>
+                                </div>
+
+                                <div id="serviceMenuContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;">
+                                    <!-- Menu items will be populated here based on event type -->
+                                </div>
+                            </div>
 
                             <!-- Step 3: Details -->
                             <div class="form-step" data-step="3">
@@ -3075,6 +3090,34 @@
         <script>
             'use strict';
 
+            // Service Data - Menu items for each event type
+            const serviceData = {
+                'wedding': {
+                    title: 'Elegant Wedding Banquets',
+                    dishes: ['Filet Mignon with Red Wine Reduction', 'Pan-Seared Scallops', 'Herb-Roasted Chicken', 'Vegetable Wellington', 'Garlic Mashed Potatoes', 'Asparagus with Hollandaise', 'Caesar Salad', 'Champagne Sorbet', 'Multi-Layer Wedding Cake', 'Gourmet Petit Fours']
+                },
+                'corporate': {
+                    title: 'Executive Catering',
+                    dishes: ['Herb-Crusted Prime Rib', 'Pan-Seared Filet Mignon', 'Teriyaki Glazed Salmon', 'Roasted Chicken Supreme', 'Seasonal Vegetable Medley', 'Creamed Spinach', 'Risotto Milanese', 'Gourmet Salad Bar', 'Artisan Bread Selection', 'Gourmet Dessert Trio']
+                },
+                'birthday': {
+                    title: 'Birthday Celebrations',
+                    dishes: ['Mini Sliders', 'Chicken Fingers', 'Mac & Cheese', 'Pizza Slices', 'Veggie Tray with Dip', 'Fruit Skewers', 'Popcorn Bar', 'Candy Station', 'Birthday Cake', 'Cupcakes & Treats']
+                },
+                'private': {
+                    title: 'Reception Dining',
+                    dishes: ['Beef Tenderloin', 'Sea Bass Fillet', 'Chicken Cordon Bleu', 'Mushroom Risotto', 'Roasted Root Vegetables', 'Baby Green Salad', 'Fresh Bread Basket', 'Champagne Sorbet', 'Wedding Cake', 'Coffee & Petit Fours']
+                },
+                'graduation': {
+                    title: 'Celebration Desserts',
+                    dishes: ['Birthday Cake', 'Cupcakes', 'Sugar Cookies', 'Chocolate Bars', 'Macarons', 'Chocolate Truffles', 'Fruit Tart', 'Brownies', 'Cake Pops', 'Fresh Berries']
+                },
+                'other': {
+                    title: 'Seasonal Dining',
+                    dishes: ['Roasted Root Vegetables', 'Quinoa Pilaf', 'Sauteed Leafy Greens', 'Barley Soup', 'Legume Salad', 'Whole Grain Bread', 'Vegetable Tartare', 'Seasonal Fruit Plate', 'Almond Cake', 'Garden Herb Tea']
+                }
+            };
+
             // Modal Manager
             class OrderModalManager {
                 constructor() {
@@ -3191,6 +3234,7 @@
                         if (eventTypeInput) {
                             eventTypeInput.checked = true;
                             this.updateEventTypeCards();
+                            this.populateMenus(prefill.eventType);
                             const eventTypeError = document.getElementById('eventTypeError');
                             if (eventTypeError) {
                                 eventTypeError.style.display = 'none';
@@ -3228,6 +3272,7 @@
                             const input = card.querySelector('input[type="radio"]');
                             input.checked = true;
                             this.updateEventTypeCards();
+                            this.populateMenus(input.value);
                             this.formData.eventType = input.value;
                         });
                     });
@@ -3424,6 +3469,22 @@
                             card.classList.remove('selected');
                         }
                     });
+                }
+
+                populateMenus(eventType) {
+                    const menuContainer = document.getElementById('serviceMenuContainer');
+                    if (!menuContainer || !serviceData[eventType]) {
+                        return;
+                    }
+
+                    const service = serviceData[eventType];
+                    const menuHTML = service.dishes.map(dish => `
+                        <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; text-align: center; border-left: 4px solid #c9a961;">
+                            <p style="margin: 0; font-weight: 500; color: #333;">${dish}</p>
+                        </div>
+                    `).join('');
+
+                    menuContainer.innerHTML = menuHTML;
                 }
 
                 updatePricing() {
@@ -3746,6 +3807,7 @@
                         if (eventTypeInput) {
                             eventTypeInput.checked = true;
                             this.updateEventTypeCards();
+                            this.populateMenus(this.formData.eventType);
                         }
                     }
 

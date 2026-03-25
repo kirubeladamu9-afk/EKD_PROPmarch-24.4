@@ -1950,12 +1950,56 @@
                                 <div class="form-group-row" style="margin-top: 30px;">
                                     <div class="form-group">
                                         <label for="eventDate">Event Date *</label>
-                                        <input type="date" id="eventDate" name="eventDate">
+                                        <div class="date-picker-wrapper">
+                                            <input type="text" id="eventDate" name="eventDate" class="date-picker-input" placeholder="Select date" readonly>
+                                            <button type="button" class="date-picker-toggle" data-target="eventDate">📅</button>
+                                            <div class="date-picker-container hidden" data-picker="eventDate">
+                                                <div class="date-picker-header">
+                                                    <button type="button" class="date-nav-btn prev-month">❮</button>
+                                                    <div class="current-month-year"></div>
+                                                    <button type="button" class="date-nav-btn next-month">❯</button>
+                                                </div>
+                                                <div class="weekdays">
+                                                    <div class="weekday">Sun</div>
+                                                    <div class="weekday">Mon</div>
+                                                    <div class="weekday">Tue</div>
+                                                    <div class="weekday">Wed</div>
+                                                    <div class="weekday">Thu</div>
+                                                    <div class="weekday">Fri</div>
+                                                    <div class="weekday">Sat</div>
+                                                </div>
+                                                <div class="dates-grid"></div>
+                                            </div>
+                                        </div>
                                         <div class="form-error">Please select a future date</div>
                                     </div>
                                     <div class="form-group">
                                         <label for="eventTime">Event Time *</label>
-                                        <input type="time" id="eventTime" name="eventTime">
+                                        <div class="time-picker-wrapper">
+                                            <input type="text" id="eventTime" name="eventTime" class="time-picker-input" placeholder="Select time" readonly>
+                                            <button type="button" class="time-picker-toggle" data-target="eventTime">🕐</button>
+                                            <div class="time-picker-container hidden" data-picker="eventTime">
+                                                <div class="time-inputs">
+                                                    <div class="time-input-group">
+                                                        <label>Hour</label>
+                                                        <input type="number" class="hour-input" min="0" max="23" placeholder="HH">
+                                                    </div>
+                                                    <div class="time-separator">:</div>
+                                                    <div class="time-input-group">
+                                                        <label>Minute</label>
+                                                        <input type="number" class="minute-input" min="0" max="59" placeholder="MM">
+                                                    </div>
+                                                </div>
+                                                <div class="time-presets">
+                                                    <button type="button" class="time-preset" data-time="08:00">8:00 AM</button>
+                                                    <button type="button" class="time-preset" data-time="11:00">11:00 AM</button>
+                                                    <button type="button" class="time-preset" data-time="14:00">2:00 PM</button>
+                                                    <button type="button" class="time-preset" data-time="18:00">6:00 PM</button>
+                                                    <button type="button" class="time-preset" data-time="20:00">8:00 PM</button>
+                                                </div>
+                                                <button type="button" class="time-confirm-btn">Confirm</button>
+                                            </div>
+                                        </div>
                                         <div class="form-error">Please select a time</div>
                                     </div>
                                 </div>
@@ -2668,6 +2712,260 @@
 
             .form-group.error .form-error {
                 display: block;
+            }
+
+            /* Date Picker Styles */
+            .date-picker-wrapper,
+            .time-picker-wrapper {
+                position: relative;
+            }
+
+            .date-picker-input,
+            .time-picker-input {
+                padding: 12px 16px !important;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                background: var(--bg);
+                color: var(--white);
+                font-family: inherit;
+                font-size: 14px;
+                transition: all 0.3s ease;
+                cursor: pointer;
+                padding-right: 40px !important;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .date-picker-input:focus,
+            .time-picker-input:focus {
+                outline: none;
+                border-color: var(--theme);
+                box-shadow: 0 0 0 3px rgba(131, 57, 255, 0.1);
+            }
+
+            .date-picker-toggle,
+            .time-picker-toggle {
+                position: absolute;
+                right: 12px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: none;
+                border: none;
+                font-size: 18px;
+                cursor: pointer;
+                padding: 0;
+                color: var(--text);
+                transition: color 0.2s;
+            }
+
+            .date-picker-toggle:hover,
+            .time-picker-toggle:hover {
+                color: var(--theme);
+            }
+
+            .date-picker-container,
+            .time-picker-container {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                margin-top: 8px;
+                background: var(--bg);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+                padding: 16px;
+                z-index: 1000;
+                min-width: 320px;
+            }
+
+            .time-picker-container {
+                min-width: 280px;
+            }
+
+            .date-picker-container.hidden,
+            .time-picker-container.hidden {
+                display: none;
+            }
+
+            /* Date Picker Header */
+            .date-picker-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 16px;
+            }
+
+            .date-nav-btn {
+                background: none;
+                border: none;
+                color: var(--theme);
+                font-size: 18px;
+                cursor: pointer;
+                padding: 4px 8px;
+                transition: color 0.2s;
+            }
+
+            .date-nav-btn:hover {
+                color: var(--white);
+            }
+
+            .current-month-year {
+                color: var(--white);
+                font-weight: 600;
+                font-size: 15px;
+            }
+
+            /* Weekdays */
+            .weekdays {
+                display: grid;
+                grid-template-columns: repeat(7, 1fr);
+                gap: 4px;
+                margin-bottom: 12px;
+            }
+
+            .weekday {
+                text-align: center;
+                color: var(--text);
+                font-size: 12px;
+                font-weight: 600;
+                padding: 4px 0;
+            }
+
+            /* Dates Grid */
+            .dates-grid {
+                display: grid;
+                grid-template-columns: repeat(7, 1fr);
+                gap: 4px;
+            }
+
+            .date-btn {
+                padding: 8px;
+                border: none;
+                background: transparent;
+                color: var(--white);
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 13px;
+                transition: all 0.2s;
+            }
+
+            .date-btn:hover {
+                background: rgba(131, 57, 255, 0.15);
+            }
+
+            .date-btn.other-month {
+                color: var(--text);
+                opacity: 0.5;
+            }
+
+            .date-btn.selected {
+                background: var(--theme);
+                color: white;
+                font-weight: 600;
+            }
+
+            .date-btn.today {
+                border: 2px solid var(--theme);
+            }
+
+            .date-btn.disabled {
+                color: var(--text);
+                opacity: 0.3;
+                cursor: not-allowed;
+            }
+
+            /* Time Picker Styles */
+            .time-inputs {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                margin-bottom: 16px;
+            }
+
+            .time-input-group {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .time-input-group label {
+                font-size: 11px;
+                color: var(--text);
+                margin-bottom: 4px;
+                font-weight: 500;
+            }
+
+            .time-input-group input {
+                width: 50px;
+                padding: 8px 4px !important;
+                border: 1px solid var(--border) !important;
+                border-radius: 4px !important;
+                background: var(--bg) !important;
+                color: var(--white) !important;
+                text-align: center;
+                font-size: 16px;
+                font-weight: 600;
+            }
+
+            .time-input-group input:focus {
+                outline: none;
+                border-color: var(--theme) !important;
+            }
+
+            .time-separator {
+                font-size: 20px;
+                color: var(--white);
+                font-weight: 600;
+                margin-bottom: 16px;
+            }
+
+            /* Time Presets */
+            .time-presets {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+
+            .time-preset {
+                padding: 8px 12px;
+                border: 1px solid var(--border);
+                background: transparent;
+                color: var(--white);
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 12px;
+                transition: all 0.2s;
+            }
+
+            .time-preset:hover {
+                border-color: var(--theme);
+                color: var(--theme);
+            }
+
+            .time-preset.selected {
+                background: var(--theme);
+                border-color: var(--theme);
+                color: white;
+            }
+
+            /* Time Confirm Button */
+            .time-confirm-btn {
+                width: 100%;
+                padding: 10px 16px;
+                border: none;
+                background: var(--theme);
+                color: white;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 13px;
+                font-weight: 600;
+                transition: all 0.2s;
+            }
+
+            .time-confirm-btn:hover {
+                background: #7a3dda;
             }
 
             /* Guest Count Suggestions */
@@ -3668,21 +3966,9 @@
                     }
 
                     // Event date/time
-                    const eventDate = document.getElementById('eventDate');
-                    if (eventDate) {
-                        eventDate.addEventListener('change', () => {
-                            this.formData.eventDate = eventDate.value;
-                            this.saveDraft();
-                        });
-                    }
-
-                    const eventTime = document.getElementById('eventTime');
-                    if (eventTime) {
-                        eventTime.addEventListener('change', () => {
-                            this.formData.eventTime = eventTime.value;
-                            this.saveDraft();
-                        });
-                    }
+                    // Initialize date and time pickers
+                    this.initializeDatePicker();
+                    this.initializeTimePicker();
 
                     // Service type
                     document.querySelectorAll('input[name="serviceType"]').forEach(radio => {
@@ -3874,6 +4160,191 @@
                         });
                         uploadedFiles.appendChild(fileEl);
                     });
+                }
+
+                initializeDatePicker() {
+                    const dateInput = document.getElementById('eventDate');
+                    const dateToggle = document.querySelector('[data-target="eventDate"]');
+                    const dateContainer = document.querySelector('[data-picker="eventDate"]');
+                    let currentDate = new Date();
+
+                    const renderCalendar = () => {
+                        const year = currentDate.getFullYear();
+                        const month = currentDate.getMonth();
+                        const firstDay = new Date(year, month, 1);
+                        const lastDay = new Date(year, month + 1, 0);
+                        const daysInMonth = lastDay.getDate();
+                        const startingDayOfWeek = firstDay.getDay();
+
+                        document.querySelector('[data-picker="eventDate"] .current-month-year').textContent =
+                            currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+                        const datesGrid = document.querySelector('[data-picker="eventDate"] .dates-grid');
+                        datesGrid.innerHTML = '';
+
+                        // Previous month's days
+                        const prevMonthLastDay = new Date(year, month, 0).getDate();
+                        for (let i = startingDayOfWeek - 1; i >= 0; i--) {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'date-btn other-month';
+                            btn.textContent = prevMonthLastDay - i;
+                            datesGrid.appendChild(btn);
+                        }
+
+                        // Current month's days
+                        const today = new Date();
+                        today.setHours(0, 0, 0, 0);
+
+                        for (let day = 1; day <= daysInMonth; day++) {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'date-btn';
+                            btn.textContent = day;
+                            const dateObj = new Date(year, month, day);
+                            dateObj.setHours(0, 0, 0, 0);
+
+                            if (dateObj < today) {
+                                btn.classList.add('disabled');
+                                btn.disabled = true;
+                            }
+
+                            if (dateObj.getTime() === today.getTime()) {
+                                btn.classList.add('today');
+                            }
+
+                            if (dateInput.value) {
+                                const [year, month, day] = dateInput.value.split('-');
+                                const selectedDate = new Date(year, parseInt(month) - 1, parseInt(day));
+                                selectedDate.setHours(0, 0, 0, 0);
+                                if (dateObj.getTime() === selectedDate.getTime()) {
+                                    btn.classList.add('selected');
+                                }
+                            }
+
+                            btn.addEventListener('click', (e) => {
+                                e.preventDefault();
+                                const selectedDate = new Date(year, month, day);
+                                const dateString = selectedDate.toISOString().split('T')[0];
+                                dateInput.value = dateString;
+                                this.formData.eventDate = dateString;
+                                this.saveDraft();
+                                dateContainer.classList.add('hidden');
+                                renderCalendar();
+                            });
+
+                            datesGrid.appendChild(btn);
+                        }
+
+                        // Next month's days
+                        const totalCells = datesGrid.children.length;
+                        const remainingCells = 42 - totalCells;
+                        for (let day = 1; day <= remainingCells; day++) {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'date-btn other-month';
+                            btn.textContent = day;
+                            datesGrid.appendChild(btn);
+                        }
+                    };
+
+                    dateToggle.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        dateContainer.classList.toggle('hidden');
+                        renderCalendar();
+                    });
+
+                    document.querySelector('[data-picker="eventDate"] .prev-month').addEventListener('click', (e) => {
+                        e.preventDefault();
+                        currentDate.setMonth(currentDate.getMonth() - 1);
+                        renderCalendar();
+                    });
+
+                    document.querySelector('[data-picker="eventDate"] .next-month').addEventListener('click', (e) => {
+                        e.preventDefault();
+                        currentDate.setMonth(currentDate.getMonth() + 1);
+                        renderCalendar();
+                    });
+
+                    // Close picker when clicking outside
+                    document.addEventListener('click', (e) => {
+                        if (!dateInput.contains(e.target) && !dateContainer.contains(e.target) && !dateToggle.contains(e.target)) {
+                            dateContainer.classList.add('hidden');
+                        }
+                    });
+
+                    // Restore value from formData if available
+                    if (this.formData.eventDate) {
+                        dateInput.value = this.formData.eventDate;
+                    }
+                }
+
+                initializeTimePicker() {
+                    const timeInput = document.getElementById('eventTime');
+                    const timeToggle = document.querySelector('[data-target="eventTime"]');
+                    const timeContainer = document.querySelector('[data-picker="eventTime"]');
+                    const hourInput = document.querySelector('[data-picker="eventTime"] .hour-input');
+                    const minuteInput = document.querySelector('[data-picker="eventTime"] .minute-input');
+                    const confirmBtn = document.querySelector('[data-picker="eventTime"] .time-confirm-btn');
+                    const presetBtns = document.querySelectorAll('[data-picker="eventTime"] .time-preset');
+
+                    const updateTimeDisplay = () => {
+                        const hour = hourInput.value.padStart(2, '0');
+                        const minute = minuteInput.value.padStart(2, '0');
+                        if (hour && minute) {
+                            timeInput.value = `${hour}:${minute}`;
+                            this.formData.eventTime = `${hour}:${minute}`;
+                            this.saveDraft();
+                        }
+                    };
+
+                    const setTime = (timeStr) => {
+                        const [hour, minute] = timeStr.split(':');
+                        hourInput.value = parseInt(hour);
+                        minuteInput.value = parseInt(minute);
+                        updateTimeDisplay();
+                    };
+
+                    timeToggle.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        timeContainer.classList.toggle('hidden');
+                        if (!timeContainer.classList.contains('hidden') && timeInput.value) {
+                            setTime(timeInput.value);
+                        }
+                    });
+
+                    hourInput.addEventListener('change', updateTimeDisplay);
+                    minuteInput.addEventListener('change', updateTimeDisplay);
+
+                    presetBtns.forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            const time = btn.dataset.time;
+                            setTime(time);
+                            presetBtns.forEach(b => b.classList.remove('selected'));
+                            btn.classList.add('selected');
+                        });
+                    });
+
+                    confirmBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        if (hourInput.value && minuteInput.value) {
+                            updateTimeDisplay();
+                            timeContainer.classList.add('hidden');
+                        }
+                    });
+
+                    // Close picker when clicking outside
+                    document.addEventListener('click', (e) => {
+                        if (!timeInput.contains(e.target) && !timeContainer.contains(e.target) && !timeToggle.contains(e.target)) {
+                            timeContainer.classList.add('hidden');
+                        }
+                    });
+
+                    // Restore value from formData if available
+                    if (this.formData.eventTime) {
+                        timeInput.value = this.formData.eventTime;
+                    }
                 }
 
                 validateStep(step) {

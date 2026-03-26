@@ -2017,10 +2017,6 @@
                             <div class="progress-circle">4</div>
                             <div class="progress-label">Info</div>
                         </div>
-                        <div class="progress-step" data-step="5">
-                            <div class="progress-circle">5</div>
-                            <div class="progress-label">Review</div>
-                        </div>
                     </div>
 
                     <!-- Main Form Wrapper -->
@@ -2272,66 +2268,14 @@
                                 </div>
                             </div>
 
-                            <!-- Step 5: Review & Confirmation -->
-                            <div class="form-step" data-step="5">
-                                <div class="form-step-header">
-                                    <h3>Review Your Order</h3>
-                                    <p>Please verify all details before submitting</p>
-                                </div>
-
-                                <div class="review-section">
-                                    <h4>Order Summary</h4>
-                                    <div id="reviewOrderSummary"></div>
-                                </div>
-
-                                <div class="review-section">
-                                    <h4>Event Details</h4>
-                                    <div class="review-item">
-                                        <strong>Event Type:</strong>
-                                        <span id="reviewEventType">-</span>
-                                    </div>
-                                    <div class="review-item">
-                                        <strong>Date & Time:</strong>
-                                        <span id="reviewDateTime">-</span>
-                                    </div>
-                                    <div class="review-item">
-                                        <strong>Guests:</strong>
-                                        <span id="reviewGuests">-</span>
-                                    </div>
-                                    <div class="review-item">
-                                        <strong>Location:</strong>
-                                        <span id="reviewLocation">-</span>
-                                    </div>
-                                    <div class="review-item">
-                                        <strong>Service Type:</strong>
-                                        <span id="reviewService">-</span>
-                                    </div>
-                                </div>
-
-                                <div class="review-section">
-                                    <h4>Contact Information</h4>
-                                    <div class="review-item">
-                                        <strong>Name:</strong>
-                                        <span id="reviewName">-</span>
-                                    </div>
-                                    <div class="review-item">
-                                        <strong>Email:</strong>
-                                        <span id="reviewEmail">-</span>
-                                    </div>
-                                    <div class="review-item">
-                                        <strong>Phone:</strong>
-                                        <span id="reviewPhone">-</span>
-                                    </div>
-                                </div>
-
-                                <div id="successConfirmation" style="display: none;">
-                                    <div class="confirmation-section">
-                                        <div class="confirmation-icon">✓</div>
-                                        <h3>Order Confirmed!</h3>
-                                        <p>Your order has been successfully submitted. We'll contact you shortly to confirm all the details.</p>
-                                        <div class="confirmation-order-id" id="confirmationOrderId">Order #ORD-2025-001234</div>
-                                        <p style="font-size: 14px; color: var(--text);">A confirmation email has been sent to your email address.</p>
-                                    </div>
+                            <!-- Step 4: Confirmation -->
+                            <div id="successConfirmation" style="display: none; padding: 20px 0;">
+                                <div class="confirmation-section">
+                                    <div class="confirmation-icon">✓</div>
+                                    <h3>Order Confirmed!</h3>
+                                    <p>Your order has been successfully submitted. We'll contact you shortly to confirm all the details.</p>
+                                    <div class="confirmation-order-id" id="confirmationOrderId">Order #ORD-2025-001234</div>
+                                    <p style="font-size: 14px; color: var(--text);">A confirmation email has been sent to your email address.</p>
                                 </div>
                             </div>
 
@@ -3991,7 +3935,7 @@
             class OrderFormManager {
                 constructor() {
                     this.currentStep = 1;
-                    this.totalSteps = 5;
+                    this.totalSteps = 4;
                     this.formData = { ...(this.loadDraft() || {}), ...this.getUrlPrefill() };
                     this.selectedItems = {};
                     this.init();
@@ -4639,7 +4583,6 @@
                         prevBtn.style.display = 'flex';
                         nextBtn.style.display = 'none';
                         submitBtn.style.display = 'flex';
-                        this.generateReview();
                     } else {
                         prevBtn.style.display = 'flex';
                         nextBtn.style.display = 'flex';

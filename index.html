@@ -1653,7 +1653,7 @@
                         <div class="container">
                             <div class="footer-widget-wrapper">
                                 <div class="row justify-content-between">
-                                    <div class="col-xl-4 col-lg-5 col-md-6 wow fadeInUp" data-wow-delay=".2s">
+                                    <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".2s">
                                         <div class="footer-widget-items">
                                             <div class="widget-head">
                                                 <a href="index.html#home" class="footer-logo">
@@ -1673,7 +1673,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-xl-2 col-lg-3 col-md-6 wow fadeInUp" data-wow-delay=".4s">
+                                    <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".4s">
                                         <div class="footer-widget-items">
                                             <div class="widget-head">
                                                 <h3>Quick Links</h3>
@@ -1712,7 +1712,7 @@
                                             </ul>
                                         </div>
                                     </div>
-                                    <div class="col-xl-3 ps-lg-0 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".6s">
+                                    <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".6s">
                                         <div class="footer-widget-items">
                                             <div class="widget-head">
                                                 <h3>Our Services</h3>
@@ -1922,42 +1922,53 @@
             });
 
             // Bottom Navigation for Mobile
-            const bottomNavLinks = document.querySelectorAll('.bottom-nav-link');
-            const sections = ['#home', '#about', '#services', '#gallery', '#contact'];
+            function initBottomNav() {
+                const bottomNavLinks = document.querySelectorAll('.bottom-nav-link');
+                const sections = ['#home', '#about', '#services', '#gallery', '#contact'];
 
-            function updateBottomNav() {
-                const scrollPosition = window.scrollY + 100;
+                if (bottomNavLinks.length === 0) return;
 
-                sections.forEach((sectionId, index) => {
-                    const section = document.querySelector(sectionId);
-                    if (section) {
-                        const sectionTop = section.offsetTop;
-                        const sectionBottom = sectionTop + section.offsetHeight;
+                function updateBottomNav() {
+                    const scrollPosition = window.scrollY + 100;
 
-                        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
-                            bottomNavLinks.forEach(link => link.classList.remove('active'));
-                            if (bottomNavLinks[index]) {
-                                bottomNavLinks[index].classList.add('active');
+                    sections.forEach((sectionId, index) => {
+                        const section = document.querySelector(sectionId);
+                        if (section) {
+                            const sectionTop = section.offsetTop;
+                            const sectionBottom = sectionTop + section.offsetHeight;
+
+                            if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                                bottomNavLinks.forEach(link => link.classList.remove('active'));
+                                if (bottomNavLinks[index]) {
+                                    bottomNavLinks[index].classList.add('active');
+                                }
                             }
                         }
-                    }
+                    });
+                }
+
+                window.addEventListener('scroll', updateBottomNav);
+                bottomNavLinks.forEach((link, index) => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href');
+                        const targetSection = document.querySelector(targetId);
+                        if (targetSection) {
+                            targetSection.scrollIntoView({ behavior: 'smooth' });
+                            bottomNavLinks.forEach(l => l.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                    });
                 });
+                updateBottomNav();
             }
 
-            window.addEventListener('scroll', updateBottomNav);
-            bottomNavLinks.forEach((link, index) => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href');
-                    const targetSection = document.querySelector(targetId);
-                    if (targetSection) {
-                        targetSection.scrollIntoView({ behavior: 'smooth' });
-                        bottomNavLinks.forEach(l => l.classList.remove('active'));
-                        this.classList.add('active');
-                    }
-                });
-            });
-            updateBottomNav();
+            // Initialize when DOM is ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initBottomNav);
+            } else {
+                initBottomNav();
+            }
         </script>
 
         <!-- Mobile Bottom Navigation Bar -->

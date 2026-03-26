@@ -11919,16 +11919,15 @@ span {
     height: 78px;
     display: block;
   }
-  .mobile-copyright {
+  .mobile-copyright-text {
     text-align: center;
-    font-size: 12px;
+    font-size: 11px;
     color: var(--white);
-    padding: 10px 15px 15px;
-    background-color: var(--theme);
+    padding: 8px 0 0 0;
+    line-height: 1.3;
   }
-  .mobile-copyright p {
+  .mobile-copyright-text p {
     margin: 0;
-    line-height: 1.4;
   }
   .bottom-navigation {
     display: flex !important;
